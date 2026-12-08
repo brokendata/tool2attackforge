@@ -56,7 +56,7 @@ The SDK-independent MCP adapter exposes `tool2attackforge` and `spiderfoot2attac
 
 ## Test check
 
-The complete suite contains **45 tests**. All pass on Python 3.14 with the optional Draft 2020-12 schema validator. The earlier Python 3.15 run passed the core suite with the schema test skipped because its optional test dependency was absent. See `test-results.txt` for the final full run.
+The complete suite contains **45 tests**. All pass on current stable Python 3.15 with the optional Draft 2020-12 schema validator. The deployment targets Python 3.15 or newer; historical older-version checks do not define its supported runtime. See `test-results.txt` for the final full run.
 
 Coverage includes missing/invalid scans, non-FINISHED statuses, latest selection, existing/missing correlations, force/skip/conflict, successful zero findings, requery, native subprocess failures, ERROR logging despite native return, timeout, missing flags/completion receipt, wrong DB rejection before initialization, interpreter/environment consistency, malformed schema, grouped assets/evidence, cross-scan hash isolation, references, justified/conflicting CVSS, CLI output preservation, shared API/MCP equivalence, host configuration, path restrictions and JSON Schema contracts.
 

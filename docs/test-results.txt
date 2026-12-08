@@ -46,6 +46,6 @@ test_same_interpreter_cwd_env_and_scan_passed (test_spiderfoot.SpiderFootTests.t
 test_skip_empty_is_unknown_and_never_runs (test_spiderfoot.SpiderFootTests.test_skip_empty_is_unknown_and_never_runs) ... ok
 
 ----------------------------------------------------------------------
-Ran 45 tests in 1.491s
+Ran 45 tests in 1.253s
 
 OK

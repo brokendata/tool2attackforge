@@ -24,7 +24,7 @@ commands use the `<tool>2attackforge` naming convention.
 
 ## Install the review revision
 
-Python 3.9 or newer is required. Conversion uses the standard library; native
+Python 3.15 or newer is required. Conversion uses the standard library; native
 SpiderFoot needs its own installed dependencies and configured environment.
 Chrome/Chromium is optional for PNG evidence cards. Schema validation in the test
 suite uses the `test` extra.
@@ -233,7 +233,7 @@ contains the Python package and CLI entry points.
 
 The local converter suite has 45 tests, including mocked native subprocess
 integration and JSON Schema checks. Real SpiderFoot and AttackForge import tests
-remain outstanding. The review CI tests supported Python versions, validates
+remain outstanding. The review CI tests Python 3.15 on Linux and macOS, validates
 repository metadata, builds source/wheel packages, and smoke-tests installed
 entry points outside the checkout. CI results must be checked in the draft PR.
 

@@ -6,7 +6,7 @@ Branch: `review/github-deployment`. Version: `1.3.0.dev0`.
 
 ## Locally verified
 
-- All 45 converter/interface tests pass with Draft 2020-12 JSON Schema validation on Python 3.14.
+- All 45 converter/interface tests pass with Draft 2020-12 JSON Schema validation on Python 3.15.
 - Package version and project metadata agree; both workflow skill definitions validate.
 - Source distribution and wheel build using the setuptools backend.
 - Wheel installs into an isolated environment without runtime dependencies.
@@ -16,7 +16,7 @@ Branch: `review/github-deployment`. Version: `1.3.0.dev0`.
 
 ## GitHub checks
 
-The review CI runs the tests on Linux (Python 3.9 and 3.14) and macOS (3.14),
+The review CI runs the tests on Linux and macOS with current stable Python 3.15,
 checks package/skill metadata, and builds and smoke-tests the installed wheel.
 Use the draft PR checks for the actual run status; local verification is not a
 substitute for those results.
