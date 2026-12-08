@@ -1,0 +1,9 @@
+{
+  "defaults": {
+    "references": [
+      "https://portswigger.net/burp/documentation/desktop/tools/scanner",
+      "https://owasp.org/www-project-web-security-testing-guide/",
+      "https://owasp.org/www-project-top-ten/"
+    ]
+  }
+}

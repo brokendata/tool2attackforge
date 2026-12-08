@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AttackForge converter output",
+  "type": "array",
+  "items": {
+        "type": "object",
+        "required": ["title", "affected_asset", "priority", "description", "attack_scenario", "remediation_recommendation", "proof_of_concept"],
+        "properties": {
+          "title": {"type": "string", "minLength": 1},
+          "affected_asset": {"type": "string", "minLength": 1},
+          "affected_assets": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["assetName"], "properties": {"components": {"type": "array", "items": {"type": "object", "required": ["name"]}}}}},
+          "priority": {"enum": ["Informational", "Low", "Medium", "High", "Critical"]},
+          "severity": {"type": "number", "minimum": 0, "maximum": 10},
+          "custom_fields": {"type": "array", "contains": {"type": "object", "properties": {"key": {"const": "references"}}, "required": ["key", "value"]}}
+        }
+      }
+}

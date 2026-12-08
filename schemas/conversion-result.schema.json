@@ -1,0 +1,154 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "tool2attackforge result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "status",
+    "source",
+    "findings_count",
+    "assets_count",
+    "document",
+    "metadata",
+    "warnings",
+    "errors"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "status": {
+      "enum": [
+        "success",
+        "no_findings",
+        "unknown",
+        "error"
+      ]
+    },
+    "source": {
+      "type": "string"
+    },
+    "findings_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "assets_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "document": {
+      "type": [
+        "array",
+        "object",
+        "null"
+      ]
+    },
+    "metadata": {
+      "type": "object"
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "code",
+          "message"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "error"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "document": {
+            "type": "null"
+          },
+          "errors": {
+            "minItems": 1
+          },
+          "findings_count": {
+            "const": 0
+          },
+          "assets_count": {
+            "const": 0
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "document": {
+            "type": [
+              "array",
+              "object"
+            ]
+          },
+          "errors": {
+            "maxItems": 0
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "success"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "findings_count": {
+            "minimum": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "no_findings",
+              "unknown"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "findings_count": {
+            "const": 0
+          },
+          "assets_count": {
+            "const": 0
+          }
+        }
+      }
+    }
+  ]
+}

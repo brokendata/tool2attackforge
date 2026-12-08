@@ -1,0 +1,9 @@
+{
+  "defaults": {
+    "references": [
+      "https://www.spiderfoot.net/documentation/",
+      "https://attack.mitre.org/tactics/TA0043/",
+      "https://owasp.org/www-project-web-security-testing-guide/"
+    ]
+  }
+}

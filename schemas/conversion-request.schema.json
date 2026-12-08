@@ -1,0 +1,220 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "tool2attackforge request",
+  "type": "object",
+  "required": [
+    "source"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "source": {
+      "enum": [
+        "azurehound",
+        "bloodhound",
+        "burp",
+        "pingcastle",
+        "prowler",
+        "spiderfoot"
+      ]
+    },
+    "input": {
+      "type": "string",
+      "minLength": 1
+    },
+    "db_path": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scan_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sf_path": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sf_python": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sf_data_path": {
+      "type": "string",
+      "minLength": 1
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "testing_type": {
+      "type": "string",
+      "minLength": 1
+    },
+    "force_correlation": {
+      "type": "boolean"
+    },
+    "skip_correlation": {
+      "type": "boolean"
+    },
+    "no_group": {
+      "type": "boolean"
+    },
+    "include_structured_assets": {
+      "type": "boolean"
+    },
+    "correlation_timeout": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "output_format": {
+      "enum": [
+        "list",
+        "wrapped"
+      ]
+    }
+  },
+  "oneOf": [
+    {
+      "required": [
+        "input"
+      ],
+      "not": {
+        "required": [
+          "db_path"
+        ]
+      }
+    },
+    {
+      "required": [
+        "db_path",
+        "scan_id"
+      ],
+      "properties": {
+        "source": {
+          "const": "spiderfoot"
+        }
+      },
+      "not": {
+        "required": [
+          "input"
+        ]
+      }
+    }
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "source": {
+            "not": {
+              "const": "spiderfoot"
+            }
+          }
+        },
+        "required": [
+          "source"
+        ]
+      },
+      "then": {
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "scan_id"
+              ]
+            },
+            {
+              "required": [
+                "sf_path"
+              ]
+            },
+            {
+              "required": [
+                "sf_python"
+              ]
+            },
+            {
+              "required": [
+                "sf_data_path"
+              ]
+            },
+            {
+              "required": [
+                "force_correlation"
+              ]
+            },
+            {
+              "required": [
+                "skip_correlation"
+              ]
+            },
+            {
+              "required": [
+                "correlation_timeout"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "anyOf": [
+          {
+            "required": [
+              "scan_id"
+            ]
+          },
+          {
+            "required": [
+              "sf_path"
+            ]
+          },
+          {
+            "required": [
+              "sf_python"
+            ]
+          },
+          {
+            "required": [
+              "sf_data_path"
+            ]
+          },
+          {
+            "required": [
+              "force_correlation"
+            ]
+          },
+          {
+            "required": [
+              "skip_correlation"
+            ]
+          },
+          {
+            "required": [
+              "correlation_timeout"
+            ]
+          }
+        ]
+      },
+      "then": {
+        "required": [
+          "db_path"
+        ]
+      }
+    }
+  ],
+  "not": {
+    "properties": {
+      "force_correlation": {
+        "const": true
+      },
+      "skip_correlation": {
+        "const": true
+      }
+    },
+    "required": [
+      "force_correlation",
+      "skip_correlation"
+    ]
+  }
+}
