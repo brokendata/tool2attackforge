@@ -1,6 +1,7 @@
 include README.md CHANGELOG.md
 include *2attackforge.py
-recursive-include docs *.md
+recursive-include docs *.md *.gif *.png *.txt *.json
+recursive-include examples *.md *.json *.xml
 recursive-include schemas *.json
 recursive-include skills *.md
 recursive-include finding_library *.json

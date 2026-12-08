@@ -1,0 +1,26 @@
+[
+  {
+    "RuleId": "sample-privileged-account",
+    "RuleName": "Inactive privileged accounts require review",
+    "Domain": "lab-a.example.test",
+    "Severity": "Medium",
+    "Description": "Synthetic review finding about privileged account lifecycle.",
+    "Recommendation": "Validate ownership and disable unused privileged accounts.",
+    "Evidence": "A sample privileged account has not been used during the review period.",
+    "References": [
+      "https://github.com/netwrix/pingcastle"
+    ]
+  },
+  {
+    "RuleId": "sample-privileged-account",
+    "RuleName": "Inactive privileged accounts require review",
+    "Domain": "lab-b.example.test",
+    "Severity": "Medium",
+    "Description": "Synthetic review finding about privileged account lifecycle.",
+    "Recommendation": "Validate ownership and disable unused privileged accounts.",
+    "Evidence": "A sample privileged account has not been used during the review period.",
+    "References": [
+      "https://github.com/netwrix/pingcastle"
+    ]
+  }
+]

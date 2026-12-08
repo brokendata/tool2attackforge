@@ -1,0 +1,38 @@
+{
+  "spiderfoot": {
+    "command": "python3 spiderfoot2attackforge.py \\\n  examples/spiderfoot/correlations.json -o work/demo/spiderfoot.json",
+    "output": "INFO Wrote 1 findings affecting 2 assets to work/demo/spiderfoot.json (success)\nWARNING File conversion cannot verify native scan status or correlation completion.",
+    "findings": 1,
+    "assets": 2
+  },
+  "burp": {
+    "command": "python3 burp2attackforge.py \\\n  examples/burp/issues.xml -o work/demo/burp.json",
+    "output": "INFO Wrote 1 findings affecting 1 assets to work/demo/burp.json (success)\nWARNING Legacy converter semantics retained; inferred CVSS and source-format coverage require analyst review.",
+    "findings": 1,
+    "assets": 1
+  },
+  "prowler": {
+    "command": "python3 prowler2attackforge.py \\\n  examples/prowler/findings.json -o work/demo/prowler.json",
+    "output": "INFO Wrote 1 findings affecting 2 assets to work/demo/prowler.json (success)\nWARNING Legacy converter semantics retained; inferred CVSS and source-format coverage require analyst review.",
+    "findings": 1,
+    "assets": 2
+  },
+  "pingcastle": {
+    "command": "python3 pingcastle2attackforge.py \\\n  examples/pingcastle/findings.json -o work/demo/pingcastle.json",
+    "output": "INFO Wrote 1 findings affecting 2 assets to work/demo/pingcastle.json (success)\nWARNING Legacy converter semantics retained; inferred CVSS and source-format coverage require analyst review.",
+    "findings": 1,
+    "assets": 2
+  },
+  "bloodhound": {
+    "command": "python3 bloodhound2attackforge.py \\\n  examples/bloodhound/findings.json -o work/demo/bloodhound.json",
+    "output": "INFO Wrote 1 findings affecting 2 assets to work/demo/bloodhound.json (success)\nWARNING Legacy converter semantics retained; inferred CVSS and source-format coverage require analyst review.",
+    "findings": 1,
+    "assets": 2
+  },
+  "azurehound": {
+    "command": "python3 azurehound2attackforge.py \\\n  examples/azurehound/findings.json -o work/demo/azurehound.json",
+    "output": "INFO Wrote 1 findings affecting 2 assets to work/demo/azurehound.json (success)\nWARNING Legacy converter semantics retained; inferred CVSS and source-format coverage require analyst review.",
+    "findings": 1,
+    "assets": 2
+  }
+}

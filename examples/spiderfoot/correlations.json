@@ -1,0 +1,46 @@
+[
+  {
+    "id": "1",
+    "scan_instance_id": "sample",
+    "rule_id": "sample-development-host",
+    "rule_name": "Development hostname observation",
+    "rule_risk": "MEDIUM",
+    "rule_descr": "Synthetic hostname observation; exposure and impact require validation.",
+    "asset": "dev.example.test",
+    "title": "Hostname observation: dev.example.test",
+    "events": [
+      {
+        "hash": "event-1",
+        "type": "INTERNET_NAME",
+        "module": "sample",
+        "data": "dev.example.test",
+        "false_positive": 0
+      }
+    ],
+    "references": [
+      "https://github.com/smicallef/spiderfoot"
+    ]
+  },
+  {
+    "id": "2",
+    "scan_instance_id": "sample",
+    "rule_id": "sample-development-host",
+    "rule_name": "Development hostname observation",
+    "rule_risk": "MEDIUM",
+    "rule_descr": "Synthetic hostname observation; exposure and impact require validation.",
+    "asset": "stage.example.test",
+    "title": "Hostname observation: stage.example.test",
+    "events": [
+      {
+        "hash": "event-2",
+        "type": "INTERNET_NAME",
+        "module": "sample",
+        "data": "stage.example.test",
+        "false_positive": 0
+      }
+    ],
+    "references": [
+      "https://github.com/smicallef/spiderfoot"
+    ]
+  }
+]

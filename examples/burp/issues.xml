@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<issues>
+  <issue>
+    <serialNumber>1</serialNumber><type>sample-frame-protection</type>
+    <name>Frame protection header requires review</name>
+    <host>https://app.example.test</host><path>/login</path>
+    <location>https://app.example.test/login</location>
+    <severity>Low</severity><confidence>Firm</confidence>
+    <issueBackground>Synthetic example: review the page's frame protection controls.</issueBackground>
+    <issueDetail>The sample response does not declare a framing policy.</issueDetail>
+    <remediationBackground>Set an appropriate frame-ancestors policy after checking application requirements.</remediationBackground>
+    <references>https://portswigger.net/web-security/clickjacking</references>
+    <requestresponse><request base64="false">GET /login HTTP/1.1
+Host: app.example.test
+</request><response base64="false">HTTP/1.1 200 OK
+Content-Type: text/html
+
+Sample page</response></requestresponse>
+  </issue>
+  <issue>
+    <serialNumber>2</serialNumber><type>sample-frame-protection</type>
+    <name>Frame protection header requires review</name>
+    <host>https://app.example.test</host><path>/dashboard</path>
+    <location>https://app.example.test/dashboard</location>
+    <severity>Low</severity><confidence>Firm</confidence>
+    <issueBackground>Synthetic example: review the page's frame protection controls.</issueBackground>
+    <issueDetail>The sample response does not declare a framing policy.</issueDetail>
+    <remediationBackground>Set an appropriate frame-ancestors policy after checking application requirements.</remediationBackground>
+    <references>https://portswigger.net/web-security/clickjacking</references>
+    <requestresponse><request base64="false">GET /dashboard HTTP/1.1
+Host: app.example.test
+</request><response base64="false">HTTP/1.1 200 OK
+Content-Type: text/html
+
+Sample page</response></requestresponse>
+  </issue>
+</issues>

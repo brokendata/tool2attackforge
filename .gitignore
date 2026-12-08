@@ -11,3 +11,5 @@ dist/
 *.db-wal
 *.db-shm
 .env
+
+work/
