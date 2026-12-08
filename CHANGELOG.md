@@ -1,14 +1,12 @@
 # Changelog
 
-All notable changes to AttackForge Converters are documented here. The format is
-based on Keep a Changelog, and releases use Semantic Versioning.
+Changes are listed newest first. Unreleased entries do not represent a published release.
 
-## [Unreleased]
+## [Unreleased] — 2026-12-08
 
 ### Added
 
 - GitHub review-branch CI, source/wheel build checks, installation smoke tests and deployment validation guide. No release or publication workflow.
-
 - Native SpiderFoot correlation orchestration, scan/status/schema checks, forced rerun and skip modes.
 - Guarded native database identity and completion receipt, requery, and explicit unknown/zero/error states.
 - In-memory conversion API, request/result JSON schemas, CLI JSON results, host-controlled MCP adapter and two workflow skills.
@@ -16,6 +14,8 @@ based on Keep a Changelog, and releases use Semantic Versioning.
 
 ### Changed
 
+- README setup and examples are clearer, with upstream/default and custom SpiderFoot data paths, emoji headings and a newest-first history. Removed the preview banner and version from the README.
+- Converter requirements and CI target Python 3.15.
 - SpiderFoot groups by rule ID, retains linked evidence, extracts assets from events, and leaves CVSS unassessed without a justified source vector.
 - Explicit reference URLs are no longer truncated to three entries.
 - Shared grouping preserves per-instance proof of concept and additional source IDs.
