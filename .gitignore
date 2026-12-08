@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+.DS_Store
+
+.smoke-venv/
+*.db
+*.db-wal
+*.db-shm
+.env

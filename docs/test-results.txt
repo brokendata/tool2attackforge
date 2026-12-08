@@ -1,0 +1,51 @@
+test_burp_evidence_uses_light_theme (test_framework.FrameworkTests.test_burp_evidence_uses_light_theme) ... ok
+test_burp_groups_endpoints_as_asset_components (test_framework.FrameworkTests.test_burp_groups_endpoints_as_asset_components) ... ok
+test_burp_moves_cvss_and_references_out_of_narrative (test_framework.FrameworkTests.test_burp_moves_cvss_and_references_out_of_narrative) ... ok
+test_burp_png_timeout_continues_when_screenshot_exists (test_framework.FrameworkTests.test_burp_png_timeout_continues_when_screenshot_exists) ... Chrome created timeout-1.png but did not exit within 1s; continuing
+ok
+test_burp_redacts_json_token (test_framework.FrameworkTests.test_burp_redacts_json_token) ... ok
+test_burp_xml_decodes_messages_and_redacts_secrets (test_framework.FrameworkTests.test_burp_xml_decodes_messages_and_redacts_secrets) ... ok
+test_cvss_reference_scores (test_framework.FrameworkTests.test_cvss_reference_scores) ... ok
+test_every_generic_module_produces_valid_attackforge_output (test_framework.FrameworkTests.test_every_generic_module_produces_valid_attackforge_output) ... ok
+test_modular_registry (test_framework.FrameworkTests.test_modular_registry) ... ok
+test_prowler_aliases_and_grouping (test_framework.FrameworkTests.test_prowler_aliases_and_grouping) ... ok
+test_schema_groups_assets_and_references (test_framework.FrameworkTests.test_schema_groups_assets_and_references) ... ok
+test_spiderfoot_json_groups_by_rule (test_framework.FrameworkTests.test_spiderfoot_json_groups_by_rule) ... ok
+test_spiderfoot_sqlite (test_framework.FrameworkTests.test_spiderfoot_sqlite) ... ok
+test_validation_rejects_cvss_in_description (test_framework.FrameworkTests.test_validation_rejects_cvss_in_description) ... ok
+test_both_clis_expose_correlation_options (test_service.ServiceTests.test_both_clis_expose_correlation_options) ... ok
+test_cli_protects_source_and_output_errors (test_service.ServiceTests.test_cli_protects_source_and_output_errors) ... ok
+test_cli_success_and_failure_preserve_output (test_service.ServiceTests.test_cli_success_and_failure_preserve_output) ... ok
+test_invalid_cvss_is_structured_failure (test_service.ServiceTests.test_invalid_cvss_is_structured_failure) ... ok
+test_mcp_returns_same_core_envelope_and_limits_roots (test_service.ServiceTests.test_mcp_returns_same_core_envelope_and_limits_roots) ... ok
+test_mcp_symlink_escape (test_service.ServiceTests.test_mcp_symlink_escape) ... ok
+test_request_validation (test_service.ServiceTests.test_request_validation) ... ok
+test_schemas_and_contracts (test_service.ServiceTests.test_schemas_and_contracts) ... ok
+test_shared_merge_retains_instance_evidence (test_service.ServiceTests.test_shared_merge_retains_instance_evidence) ... ok
+test_zero_and_failure_are_distinct (test_service.ServiceTests.test_zero_and_failure_are_distinct) ... ok
+test_all_non_finished_statuses_rejected (test_spiderfoot.SpiderFootTests.test_all_non_finished_statuses_rejected) ... ok
+test_database_guard_prevents_wrong_database_open (test_spiderfoot.SpiderFootTests.test_database_guard_prevents_wrong_database_open) ... ok
+test_evidence_scoped_to_scan_and_grouped_by_rule_id (test_spiderfoot.SpiderFootTests.test_evidence_scoped_to_scan_and_grouped_by_rule_id) ... ok
+test_existing_does_not_invoke_native (test_spiderfoot.SpiderFootTests.test_existing_does_not_invoke_native) ... ok
+test_force_native_appends_without_deleting_existing (test_spiderfoot.SpiderFootTests.test_force_native_appends_without_deleting_existing) ... ok
+test_force_reexecutes_even_with_rows (test_spiderfoot.SpiderFootTests.test_force_reexecutes_even_with_rows) ... ok
+test_force_skip_conflict (test_spiderfoot.SpiderFootTests.test_force_skip_conflict) ... ok
+test_latest_uses_scan_table_and_rejects_running_latest (test_spiderfoot.SpiderFootTests.test_latest_uses_scan_table_and_rejects_running_latest) ... ok
+test_mcp_uses_host_native_configuration (test_spiderfoot.SpiderFootTests.test_mcp_uses_host_native_configuration) ... ok
+test_missing_db_does_not_create (test_spiderfoot.SpiderFootTests.test_missing_db_does_not_create) ... ok
+test_missing_flags_and_missing_receipt_rejected (test_spiderfoot.SpiderFootTests.test_missing_flags_and_missing_receipt_rejected) ... ok
+test_missing_scan (test_spiderfoot.SpiderFootTests.test_missing_scan) ... ok
+test_missing_schema_is_error (test_spiderfoot.SpiderFootTests.test_missing_schema_is_error) ... ok
+test_native_configuration_and_timeout_errors (test_spiderfoot.SpiderFootTests.test_native_configuration_and_timeout_errors) ... ok
+test_native_results_requeried (test_spiderfoot.SpiderFootTests.test_native_results_requeried) ... ok
+test_native_subprocess_failures_and_logged_error (test_spiderfoot.SpiderFootTests.test_native_subprocess_failures_and_logged_error) ... ok
+test_native_zero_is_verified (test_spiderfoot.SpiderFootTests.test_native_zero_is_verified) ... ok
+test_references_and_assessed_cvss_preserved (test_spiderfoot.SpiderFootTests.test_references_and_assessed_cvss_preserved) ... ok
+test_requery_failure_aborts (test_spiderfoot.SpiderFootTests.test_requery_failure_aborts) ... ok
+test_same_interpreter_cwd_env_and_scan_passed (test_spiderfoot.SpiderFootTests.test_same_interpreter_cwd_env_and_scan_passed) ... ok
+test_skip_empty_is_unknown_and_never_runs (test_spiderfoot.SpiderFootTests.test_skip_empty_is_unknown_and_never_runs) ... ok
+
+----------------------------------------------------------------------
+Ran 45 tests in 1.317s
+
+OK

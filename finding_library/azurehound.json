@@ -1,0 +1,1 @@
+{"defaults":{"references":["https://bloodhound.specterops.io/collect-data/ce-collection/azurehound","https://attack.mitre.org/matrices/enterprise/cloud/","https://learn.microsoft.com/entra/architecture/security-operations-introduction"]}}

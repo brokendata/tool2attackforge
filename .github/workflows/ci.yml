@@ -1,0 +1,61 @@
+name: Validate review deployment
+
+on:
+  push:
+    branches: [main, 'review/**']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: Tests (${{ matrix.os }}, Python ${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            python: '3.15'
+          - os: macos-latest
+            python: '3.15'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install test dependencies and project
+        run: python -m pip install '.[test]'
+      - name: Run converter and JSON Schema tests
+        run: python -m unittest discover -s tests -v
+      - name: Validate workflow skill definitions
+        run: python scripts/check_repository.py
+
+  package:
+    name: Build and smoke-test package
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.15'
+      - name: Install build tools
+        run: python -m pip install build
+      - name: Build source archive and wheel locally
+        run: python -m build
+      - name: Install wheel into isolated environment
+        run: |
+          python -m venv .smoke-venv
+          .smoke-venv/bin/python -m pip install dist/*.whl
+      - name: Verify installed entry points outside the checkout
+        run: |
+          cd "${RUNNER_TEMP}"
+          "${GITHUB_WORKSPACE}/.smoke-venv/bin/tool2attackforge" --list-formats
+          "${GITHUB_WORKSPACE}/.smoke-venv/bin/spiderfoot2attackforge" --help
+          "${GITHUB_WORKSPACE}/.smoke-venv/bin/python" -c "from importlib.metadata import version; from attackforge_converters import __version__; from attackforge_converters.service import convert_request; assert version('attackforge-converters') == __version__; assert convert_request({}).status == 'error'"

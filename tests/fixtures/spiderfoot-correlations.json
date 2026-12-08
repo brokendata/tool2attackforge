@@ -1,0 +1,24 @@
+[
+  {
+    "id": 1,
+    "scan_instance_id": "sample",
+    "title": "dev.example.com",
+    "rule_risk": "MEDIUM",
+    "rule_id": "dev-host",
+    "rule_name": "Internet Accessible Development System",
+    "rule_descr": "A development host was identified from public data.",
+    "rule_logic": "Correlated hostname and content indicators.",
+    "asset": "dev.example.com"
+  },
+  {
+    "id": 2,
+    "scan_instance_id": "sample",
+    "title": "stage.example.com",
+    "rule_risk": "MEDIUM",
+    "rule_id": "dev-host",
+    "rule_name": "Internet Accessible Development System",
+    "rule_descr": "A development host was identified from public data.",
+    "rule_logic": "Correlated hostname and content indicators.",
+    "asset": "stage.example.com"
+  }
+]
