@@ -1,0 +1,26 @@
+[
+  {
+    "Id": "sample-path-1",
+    "Name": "Delegated control path requires review",
+    "ObjectName": "APP01.EXAMPLE.TEST",
+    "Severity": "Medium",
+    "Description": "Synthetic analyst-reviewed relationship finding.",
+    "Recommendation": "Remove unnecessary delegated control after validating ownership.",
+    "Evidence": "EXAMPLE\\REVIEWERS --GenericAll--> APP01.EXAMPLE.TEST",
+    "References": [
+      "https://github.com/SpecterOps/BloodHound"
+    ]
+  },
+  {
+    "Id": "sample-path-2",
+    "Name": "Delegated control path requires review",
+    "ObjectName": "APP02.EXAMPLE.TEST",
+    "Severity": "Medium",
+    "Description": "Synthetic analyst-reviewed relationship finding.",
+    "Recommendation": "Remove unnecessary delegated control after validating ownership.",
+    "Evidence": "EXAMPLE\\REVIEWERS --GenericAll--> APP02.EXAMPLE.TEST",
+    "References": [
+      "https://github.com/SpecterOps/BloodHound"
+    ]
+  }
+]

@@ -4,7 +4,15 @@ Changes are listed newest first. Unreleased entries do not represent a published
 
 ## [Unreleased]
 
-No changes yet.
+### Added
+
+- Dedicated SpiderFoot, Burp, Prowler, PingCastle, BloodHound and AzureHound walkthroughs with upstream links and explicit input limits.
+- Six synthetic sample inputs, verified terminal transcripts, animated demos and static views.
+- Reusable scripts to record and render the sample conversions.
+
+### Changed
+
+- Main README introduces AttackForge and links to the individual format guides.
 
 ## [1.3.0] — 2026-12-08
 

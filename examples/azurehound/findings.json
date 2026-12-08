@@ -1,0 +1,30 @@
+[
+  {
+    "Id": "sample-role-1",
+    "Name": "Role assignment requires review",
+    "DisplayName": "Demo application A",
+    "ObjectId": "00000000-0000-0000-0000-000000000001",
+    "TenantId": "00000000-0000-0000-0000-000000000000",
+    "Severity": "Medium",
+    "Description": "Synthetic analyst-reviewed cloud permission finding.",
+    "Recommendation": "Remove unnecessary role assignments after confirming business requirements.",
+    "Evidence": "A sample application principal has a role beyond its stated purpose.",
+    "References": [
+      "https://github.com/SpecterOps/AzureHound"
+    ]
+  },
+  {
+    "Id": "sample-role-2",
+    "Name": "Role assignment requires review",
+    "DisplayName": "Demo application B",
+    "ObjectId": "00000000-0000-0000-0000-000000000002",
+    "TenantId": "00000000-0000-0000-0000-000000000000",
+    "Severity": "Medium",
+    "Description": "Synthetic analyst-reviewed cloud permission finding.",
+    "Recommendation": "Remove unnecessary role assignments after confirming business requirements.",
+    "Evidence": "A sample application principal has a role beyond its stated purpose.",
+    "References": [
+      "https://github.com/SpecterOps/AzureHound"
+    ]
+  }
+]

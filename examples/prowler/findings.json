@@ -1,0 +1,30 @@
+[
+  {
+    "CheckID": "sample-storage-review",
+    "CheckTitle": "Storage access requires review",
+    "ResourceUid": "arn:aws:s3:::example-bucket-a",
+    "Severity": "Medium",
+    "Risk": "Synthetic example: validate whether the storage access policy exposes data.",
+    "Remediation": "Review the resource policy and remove access that is not required.",
+    "Evidence": "Sample access policy permits an external principal.",
+    "AccountId": "000000000000",
+    "Region": "ca-central-1",
+    "References": [
+      "https://docs.prowler.com/"
+    ]
+  },
+  {
+    "CheckID": "sample-storage-review",
+    "CheckTitle": "Storage access requires review",
+    "ResourceUid": "arn:aws:s3:::example-bucket-b",
+    "Severity": "Medium",
+    "Risk": "Synthetic example: validate whether the storage access policy exposes data.",
+    "Remediation": "Review the resource policy and remove access that is not required.",
+    "Evidence": "Sample access policy permits an external principal.",
+    "AccountId": "000000000000",
+    "Region": "ca-central-1",
+    "References": [
+      "https://docs.prowler.com/"
+    ]
+  }
+]

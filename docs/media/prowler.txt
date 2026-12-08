@@ -1,0 +1,4 @@
+$ python3 prowler2attackforge.py \
+  examples/prowler/findings.json -o work/demo/prowler.json
+INFO Wrote 1 findings affecting 2 assets to work/demo/prowler.json (success)
+WARNING Legacy converter semantics retained; inferred CVSS and source-format coverage require analyst review.
