@@ -1,6 +1,6 @@
 # tool2attackforge review summary
 
-Review revision: `1.3.0.dev0`. Prepared for a GitHub review branch and draft pull request. No release, package publication, skill installation, MCP server registration or AttackForge import is authorized by this deployment.
+Release revision: `1.3.0`. The maintainer approved GitHub merge and release publication on 2026-12-08. No PyPI publication, skill installation, MCP server registration or AttackForge import is performed.
 
 ## Located source and repository access
 
@@ -10,7 +10,7 @@ Its `pyproject.toml` identified version 1.2.2. Earlier archived source packages 
 
 The recovered baseline was not a Git checkout. The GitHub review destination is now
 `brokendata/tool2attackforge`. The deployment adds source on a review branch and
-opens a draft pull request without changing main or creating releases. Baseline
+uses a pull request for review before the approved merge and GitHub release. Baseline
 file hashes are recorded in `source-provenance.json`; local absolute paths are
 omitted from the repository. Earlier local review archives remain separate from
 the GitHub deployment.
@@ -65,9 +65,9 @@ Native subprocess integration uses an explicitly labeled test double, not real S
 ## Review and live validation remaining
 
 1. Review the code, patch, skills and native append/failure semantics.
-2. Review the draft pull request and its CI results in `brokendata/tool2attackforge`; main remains unchanged until review.
+2. Review the draft pull request and its CI results in `brokendata/tool2attackforge`; the maintainer has approved merge and release.
 3. Test a representative finished scan in the real SpiderFoot deployment using its actual interpreter, rules and data directory. Confirm the native class guard supports that installed version, verify zero and finding-producing runs, and assess multiprocessing/timeout cleanup.
 4. Validate a sample JSON import against the actual AttackForge template: newline-delimited singular asset, structured asset extension, reference custom field, blank CVSS, optional wrapper and exact testing-type values remain tenant assumptions.
-5. Do not create a tag, GitHub release, PyPI publication, or merge until the user explicitly approves after validation.
+5. GitHub merge and release are approved. PyPI publication remains outside this release task.
 
 Upstream verification links and detailed interfaces are in [agent-interfaces.md](agent-interfaces.md).

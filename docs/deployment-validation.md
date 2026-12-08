@@ -2,7 +2,7 @@
 
 Repository: https://github.com/brokendata/tool2attackforge
 
-Branch: `review/github-deployment`. Version: `1.3.0.dev0`.
+Release: `v1.3.0`. Version: `1.3.0`. The maintainer approved GitHub release publication on 2026-12-08.
 
 ## Locally verified
 
@@ -23,13 +23,13 @@ substitute for those results.
 
 The workflow only has contents:read permissions. There are no release jobs,
 tag triggers, package uploads, deployment secrets or publication credentials.
-The default branch is unchanged by the review deployment.
+The approved release is merged into the default branch. No PyPI publication is performed.
 
-## Maintainer validation before release
+## Deployment validation and remaining limitations
 
 1. Review README installation and conversion examples, supported format boundaries and CVSS behavior.
 2. Check GitHub CI results and test the cloned review branch on the intended deployment.
 3. Test native correlation against the real SpiderFoot interpreter, database, configuration and rules, including zero findings and forced reruns.
 4. Confirm output import against the actual AttackForge template and review affected assets, evidence and references.
 5. Choose a distribution license before describing this as an open-source release.
-6. Approve the final changes explicitly before merge, tag, release or package publication.
+6. GitHub merge, tag and release are approved. Package-registry publication remains a separate action.

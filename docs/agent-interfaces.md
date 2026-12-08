@@ -1,6 +1,6 @@
 # tool2attackforge agent interfaces
 
-This review revision is `1.3.0.dev0`. It extends the existing `attackforge_converters` package; all user-facing converter names follow `<tool>2attackforge`.
+This release is `1.3.0`. It extends the existing `attackforge_converters` package; all user-facing converter names follow `<tool>2attackforge`.
 
 ## Layers and Python entry point
 

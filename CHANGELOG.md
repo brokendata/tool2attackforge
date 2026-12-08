@@ -2,7 +2,11 @@
 
 Changes are listed newest first. Unreleased entries do not represent a published release.
 
-## [Unreleased] — 2026-12-08
+## [Unreleased]
+
+No changes yet.
+
+## [1.3.0] — 2026-12-08
 
 ### Added
 

@@ -24,7 +24,7 @@ SpiderFoot needs its own installed dependencies and configured environment.
 Chrome/Chromium is optional for PNG evidence cards.
 
 ```sh
-git clone --branch review/github-deployment https://github.com/brokendata/tool2attackforge.git
+git clone --branch v1.3.0 https://github.com/brokendata/tool2attackforge.git
 cd tool2attackforge
 python3 tool2attackforge.py --list-formats
 ```
@@ -222,7 +222,7 @@ source/wheel packages, and checks installed commands outside the checkout.
 Live SpiderFoot and AttackForge import validation remain outstanding.
 See the [validation checklist](docs/deployment-validation.md).
 
-Release, merge and package publication remain on hold until maintainer approval.
+GitHub source releases are available from the [releases page](https://github.com/brokendata/tool2attackforge/releases).
 No distribution license has been selected.
 
 ## 📝 Changelog
@@ -231,7 +231,7 @@ Newest changes first. See [CHANGELOG.md](CHANGELOG.md) for full history.
 
 | Date | Changes |
 | --- | --- |
-| 2026-12-08 — Unreleased | Native correlation checks, grouped evidence, agent interfaces, Python 3.15 CI and clearer setup instructions |
+| 2026-12-08 — 1.3.0 | Native correlation checks, grouped evidence, agent interfaces, Python 3.15 CI and clearer setup instructions |
 | 2026-08-21 — 1.2.2 | Burp evidence timeouts and light-theme cards |
 | 2026-08-21 — 1.2.1 | Burp endpoint components and cleaner narratives |
 
