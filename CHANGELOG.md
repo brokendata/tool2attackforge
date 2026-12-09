@@ -2,8 +2,9 @@
 
 Changes are listed newest first. Unreleased entries do not represent a published release.
 
-## [Unreleased]
+## [1.3.2] — 2026-12-09
 
+- Package all eight workflows in a dedicated downloadable skills ZIP as well as the source archive.
 - Add dedicated Burp, Prowler, PingCastle, BloodHound, AzureHound and BloodBash skills alongside SpiderFoot and the common workflow.
 - Document per-source native formats, version evidence, CLI/Python/MCP use and assessment boundaries; validate skill coverage against all registered converters.
 
