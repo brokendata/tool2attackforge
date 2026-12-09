@@ -1,3 +1,13 @@
+$ python3 azurehound2attackforge.py --banner
+        \   /
+         \ /
+     _____V_____
+      \  [=]  /
+       \_____/
+      /_______\
+
+  tool2attackforge  v1.3.3
+
 $ python3 azurehound2attackforge.py \
   examples/azurehound/collection.json -o work/demo/azurehound.json
 INFO Wrote 1 findings affecting 2 assets to work/demo/azurehound.json (success)

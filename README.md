@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/branding/tool2attackforge-logo.png" alt="tool2attackforge: converging inputs forged into a report" width="640">
+</p>
+
 # tool2attackforge
 
 Convert security-tool findings into grouped AttackForge JSON with assets,
@@ -72,6 +76,23 @@ tool2attackforge --list-formats
 The package is named `attackforge-converters`; remove it with
 `pipx uninstall attackforge-converters`. Download released packages from
 [GitHub Releases](https://github.com/brokendata/tool2attackforge/releases).
+
+## 🔥 Terminal identity
+
+These banner options are included in **1.3.3 and newer**.
+
+Show the forge mark and installed version:
+
+```sh
+tool2attackforge --banner
+# From a checkout:
+python3 tool2attackforge.py --banner
+```
+
+All seven source commands support `--banner`. Normal interactive conversions
+show the mark on stderr; use `--no-banner` to hide it. Redirected/piped runs and
+`--json-result` conversions suppress the automatic banner. `NO_COLOR` disables
+ANSI colors. Python/MCP results and AttackForge documents contain no branding.
 
 ## 🎬 Try a conversion
 
@@ -151,6 +172,7 @@ Newest changes first. See [CHANGELOG.md](CHANGELOG.md) for full history.
 
 | Date | Changes |
 | --- | --- |
+| 2026-12-09 — 1.3.3 | Project logo, terminal branding and refreshed walkthrough animations |
 | 2026-12-09 — 1.3.2 | Dedicated skills for all seven converters plus the common workflow; downloadable skills bundle |
 | 2026-12-08 — 1.3.1 | Restore native XML/JSON/CSV/ZIP readers; add BloodBash findings import; update walkthroughs, version support and demos |
 | 2026-12-08 — 1.3.0 | Native correlation checks, grouped evidence, agent interfaces and Python 3.15 support |

@@ -20,6 +20,9 @@ def main():
             input_path = f'examples/{source}/{filename}'
             result_path = output_dir / f'{source}.json'
             shown_output = f'work/demo/{source}.json'
+            banner_command = f'python3 {source}2attackforge.py --banner'
+            banner = subprocess.run([sys.executable, str(ROOT / f'{source}2attackforge.py'), '--banner'], cwd=ROOT, capture_output=True, text=True, check=True)
+            assert banner.stdout.strip() and not banner.stderr
             shown_command = f'python3 {source}2attackforge.py \\\n  {input_path} -o {shown_output}'
             run = subprocess.run([sys.executable, str(ROOT / f'{source}2attackforge.py'), input_path, '-o', str(result_path)], cwd=ROOT, capture_output=True, text=True, check=True)
             document = json.loads(result_path.read_text())
@@ -28,9 +31,10 @@ def main():
             assert len([a for a in document[0]['affected_asset'].splitlines() if not a.startswith('Unresolved asset:')]) == expected_assets
             if source == 'burp':
                 assert len(document[0]['affected_assets'][0]['components']) == 2
-            text = '$ ' + shown_command + '\n' + (run.stdout + run.stderr).replace(str(result_path), shown_output).rstrip() + '\n'
+            output = banner.stdout.rstrip() + '\n\n$ ' + shown_command + '\n' + (run.stdout + run.stderr).replace(str(result_path), shown_output).rstrip()
+            text = '$ ' + banner_command + '\n' + output + '\n'
             (media / f'{source}.txt').write_text(text)
-            transcripts[source] = {'command': shown_command, 'output': (run.stdout + run.stderr).replace(str(result_path), shown_output).strip(), 'findings': 1, 'assets': expected_assets}
+            transcripts[source] = {'command': banner_command, 'output': output, 'findings': 1, 'assets': expected_assets}
             print(f'{source}: one finding, {expected_assets} asset(s)' + (', two endpoints' if source == 'burp' else ''))
     (media / 'transcripts.json').write_text(json.dumps(transcripts, indent=2) + '\n')
 

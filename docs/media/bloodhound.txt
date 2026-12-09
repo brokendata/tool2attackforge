@@ -1,3 +1,13 @@
+$ python3 bloodhound2attackforge.py --banner
+        \   /
+         \ /
+     _____V_____
+      \  [=]  /
+       \_____/
+      /_______\
+
+  tool2attackforge  v1.3.3
+
 $ python3 bloodhound2attackforge.py \
   examples/bloodhound/users.json -o work/demo/bloodhound.json
 INFO Wrote 1 findings affecting 2 assets to work/demo/bloodhound.json (success)

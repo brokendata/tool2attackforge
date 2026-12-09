@@ -48,3 +48,12 @@ Synthetic samples model the source versions and export schemas listed in the
 [tool version matrix](../README.md#-tool-versions-and-test-coverage). A synthetic
 version field is sample metadata, not proof that the producer was run. See each
 format README for real-report, fixture and source-inspection coverage.
+
+## Branded walkthrough replays
+
+Each replay first runs the source command with `--banner`, then runs the native
+sample conversion. Both commands and their real output are recorded in order.
+The banner is explicitly requested because the recorder captures output through
+pipes; automatic banners remain suppressed in automated conversions. Regenerate
+transcripts before rendering the GIF/PNG views so their installed version stays
+current. The branded replays require tool2attackforge 1.3.3 or newer.

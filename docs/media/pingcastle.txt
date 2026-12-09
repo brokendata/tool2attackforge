@@ -1,3 +1,13 @@
+$ python3 pingcastle2attackforge.py --banner
+        \   /
+         \ /
+     _____V_____
+      \  [=]  /
+       \_____/
+      /_______\
+
+  tool2attackforge  v1.3.3
+
 $ python3 pingcastle2attackforge.py \
   examples/pingcastle/report.xml -o work/demo/pingcastle.json
 INFO Wrote 1 findings affecting 1 assets to work/demo/pingcastle.json (success)
