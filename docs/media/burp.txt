@@ -1,3 +1,13 @@
+$ python3 burp2attackforge.py --banner
+        \   /
+         \ /
+     _____V_____
+      \  [=]  /
+       \_____/
+      /_______\
+
+  tool2attackforge  v1.3.2
+
 $ python3 burp2attackforge.py \
   examples/burp/issues.xml -o work/demo/burp.json
 INFO Wrote 1 findings affecting 1 assets to work/demo/burp.json (success)

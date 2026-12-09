@@ -1,3 +1,13 @@
+$ python3 spiderfoot2attackforge.py --banner
+        \   /
+         \ /
+     _____V_____
+      \  [=]  /
+       \_____/
+      /_______\
+
+  tool2attackforge  v1.3.2
+
 $ python3 spiderfoot2attackforge.py \
   examples/spiderfoot/correlations.json -o work/demo/spiderfoot.json
 INFO Wrote 1 findings affecting 2 assets to work/demo/spiderfoot.json (success)

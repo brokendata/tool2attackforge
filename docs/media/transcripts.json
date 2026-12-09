@@ -1,43 +1,43 @@
 {
   "spiderfoot": {
-    "command": "python3 spiderfoot2attackforge.py \\\n  examples/spiderfoot/correlations.json -o work/demo/spiderfoot.json",
-    "output": "INFO Wrote 1 findings affecting 2 assets to work/demo/spiderfoot.json (success)\nWARNING File conversion cannot verify native scan status or correlation completion.",
+    "command": "python3 spiderfoot2attackforge.py --banner",
+    "output": "        \\   /\n         \\ /\n     _____V_____\n      \\  [=]  /\n       \\_____/\n      /_______\\\n\n  tool2attackforge  v1.3.2\n\n$ python3 spiderfoot2attackforge.py \\\n  examples/spiderfoot/correlations.json -o work/demo/spiderfoot.json\nINFO Wrote 1 findings affecting 2 assets to work/demo/spiderfoot.json (success)\nWARNING File conversion cannot verify native scan status or correlation completion.",
     "findings": 1,
     "assets": 2
   },
   "burp": {
-    "command": "python3 burp2attackforge.py \\\n  examples/burp/issues.xml -o work/demo/burp.json",
-    "output": "INFO Wrote 1 findings affecting 1 assets to work/demo/burp.json (success)\nWARNING Legacy converter semantics retained; inferred CVSS and source-format coverage require analyst review.",
+    "command": "python3 burp2attackforge.py --banner",
+    "output": "        \\   /\n         \\ /\n     _____V_____\n      \\  [=]  /\n       \\_____/\n      /_______\\\n\n  tool2attackforge  v1.3.2\n\n$ python3 burp2attackforge.py \\\n  examples/burp/issues.xml -o work/demo/burp.json\nINFO Wrote 1 findings affecting 1 assets to work/demo/burp.json (success)\nWARNING Legacy converter semantics retained; inferred CVSS and source-format coverage require analyst review.",
     "findings": 1,
     "assets": 1
   },
   "prowler": {
-    "command": "python3 prowler2attackforge.py \\\n  examples/prowler/ocsf.json -o work/demo/prowler.json",
-    "output": "INFO Wrote 1 findings affecting 2 assets to work/demo/prowler.json (success)",
+    "command": "python3 prowler2attackforge.py --banner",
+    "output": "        \\   /\n         \\ /\n     _____V_____\n      \\  [=]  /\n       \\_____/\n      /_______\\\n\n  tool2attackforge  v1.3.2\n\n$ python3 prowler2attackforge.py \\\n  examples/prowler/ocsf.json -o work/demo/prowler.json\nINFO Wrote 1 findings affecting 2 assets to work/demo/prowler.json (success)",
     "findings": 1,
     "assets": 2
   },
   "pingcastle": {
-    "command": "python3 pingcastle2attackforge.py \\\n  examples/pingcastle/report.xml -o work/demo/pingcastle.json",
-    "output": "INFO Wrote 1 findings affecting 1 assets to work/demo/pingcastle.json (success)",
+    "command": "python3 pingcastle2attackforge.py --banner",
+    "output": "        \\   /\n         \\ /\n     _____V_____\n      \\  [=]  /\n       \\_____/\n      /_______\\\n\n  tool2attackforge  v1.3.2\n\n$ python3 pingcastle2attackforge.py \\\n  examples/pingcastle/report.xml -o work/demo/pingcastle.json\nINFO Wrote 1 findings affecting 1 assets to work/demo/pingcastle.json (success)",
     "findings": 1,
     "assets": 1
   },
   "bloodhound": {
-    "command": "python3 bloodhound2attackforge.py \\\n  examples/bloodhound/users.json -o work/demo/bloodhound.json",
-    "output": "INFO Wrote 1 findings affecting 2 assets to work/demo/bloodhound.json (success)\nWARNING Collector ingestion reports selected native flags, control ACLs and delegation observations. It does not reproduce BloodHound attack-path analysis; inventory is not proof of a clean environment.",
+    "command": "python3 bloodhound2attackforge.py --banner",
+    "output": "        \\   /\n         \\ /\n     _____V_____\n      \\  [=]  /\n       \\_____/\n      /_______\\\n\n  tool2attackforge  v1.3.2\n\n$ python3 bloodhound2attackforge.py \\\n  examples/bloodhound/users.json -o work/demo/bloodhound.json\nINFO Wrote 1 findings affecting 2 assets to work/demo/bloodhound.json (success)\nWARNING Collector ingestion reports selected native flags, control ACLs and delegation observations. It does not reproduce BloodHound attack-path analysis; inventory is not proof of a clean environment.",
     "findings": 1,
     "assets": 2
   },
   "azurehound": {
-    "command": "python3 azurehound2attackforge.py \\\n  examples/azurehound/collection.json -o work/demo/azurehound.json",
-    "output": "INFO Wrote 1 findings affecting 2 assets to work/demo/azurehound.json (success)\nWARNING Native AzureHound relationships are informational observations. Inventory is retained as context, not vulnerabilities; this is not an attack-path analysis.",
+    "command": "python3 azurehound2attackforge.py --banner",
+    "output": "        \\   /\n         \\ /\n     _____V_____\n      \\  [=]  /\n       \\_____/\n      /_______\\\n\n  tool2attackforge  v1.3.2\n\n$ python3 azurehound2attackforge.py \\\n  examples/azurehound/collection.json -o work/demo/azurehound.json\nINFO Wrote 1 findings affecting 2 assets to work/demo/azurehound.json (success)\nWARNING Native AzureHound relationships are informational observations. Inventory is retained as context, not vulnerabilities; this is not an attack-path analysis.",
     "findings": 1,
     "assets": 2
   },
   "bloodbash": {
-    "command": "python3 bloodbash2attackforge.py \\\n  examples/bloodbash/report.json -o work/demo/bloodbash.json",
-    "output": "INFO Wrote 1 findings affecting 0 assets to work/demo/bloodbash.json (success)\nWARNING The export does not attest which checks ran or whether collection/analysis was complete. Empty results are unknown, not proof of a clean assessment.\nWARNING One or more findings have unresolved assets; placeholder labels are excluded from assets_count and require review.",
+    "command": "python3 bloodbash2attackforge.py --banner",
+    "output": "        \\   /\n         \\ /\n     _____V_____\n      \\  [=]  /\n       \\_____/\n      /_______\\\n\n  tool2attackforge  v1.3.2\n\n$ python3 bloodbash2attackforge.py \\\n  examples/bloodbash/report.json -o work/demo/bloodbash.json\nINFO Wrote 1 findings affecting 0 assets to work/demo/bloodbash.json (success)\nWARNING The export does not attest which checks ran or whether collection/analysis was complete. Empty results are unknown, not proof of a clean assessment.\nWARNING One or more findings have unresolved assets; placeholder labels are excluded from assets_count and require review.",
     "findings": 1,
     "assets": 0
   }

@@ -4,6 +4,8 @@ Changes are listed newest first. Unreleased entries do not represent a published
 
 ## [Unreleased]
 
+- Refresh all seven terminal animations, static views and transcripts with an explicit banner followed by the native sample conversion.
+
 - Add the approved project logo to the main README and all format guides.
 - Add a forge terminal banner and version display to every converter, with `--banner`, `--no-banner` and `NO_COLOR` support; structured and redirected runs suppress the automatic banner.
 

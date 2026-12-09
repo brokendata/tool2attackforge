@@ -1,3 +1,13 @@
+$ python3 prowler2attackforge.py --banner
+        \   /
+         \ /
+     _____V_____
+      \  [=]  /
+       \_____/
+      /_______\
+
+  tool2attackforge  v1.3.2
+
 $ python3 prowler2attackforge.py \
   examples/prowler/ocsf.json -o work/demo/prowler.json
 INFO Wrote 1 findings affecting 2 assets to work/demo/prowler.json (success)
