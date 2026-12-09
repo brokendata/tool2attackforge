@@ -8,7 +8,7 @@ correlation findings and linked events; it does not start reconnaissance scans.
 
 ## 🧩 Version support and testing
 
-Verified on **2026-12-08** against the current review source.
+Verified on **2026-12-08** for **tool2attackforge 1.3.1**.
 
 | Item | Supported or verified scope |
 | --- | --- |

@@ -1,8 +1,8 @@
 # Native format correction and verification
 
-The latest published package is 1.3.0. Native readers and BloodBash integration
-are prepared in source as 1.3.1.dev0; the published tag and release assets are
-unchanged. No new release or AttackForge import is performed by this work.
+Release **1.3.1** includes the native readers, BloodBash integration and version
+support documentation below. The 1.3.0 tag and assets remain unchanged.
+No AttackForge import is performed by this framework.
 
 ## Why this correction is needed
 

@@ -31,8 +31,8 @@ Commands follow `<tool>2attackforge`. The shared entry point is
 ## 🧩 Tool versions and test coverage
 
 Verified on **2026-12-08**. These are the versions and input contracts checked
-for the current review source; native-reader additions are not included in the
-published **tool2attackforge 1.3.0** packages.
+for **tool2attackforge 1.3.1**. Native-reader additions require this release or
+newer; they are not included in the 1.3.0 packages.
 
 | Tool | Application version evidence | Export versions / validation |
 | --- | --- | --- |
@@ -138,7 +138,7 @@ Newest changes first. See [CHANGELOG.md](CHANGELOG.md) for full history.
 
 | Date | Changes |
 | --- | --- |
-| Unreleased | Restore native XML/JSON/CSV/ZIP readers; add BloodBash findings import; update walkthroughs and demos |
+| 2026-12-08 — 1.3.1 | Restore native XML/JSON/CSV/ZIP readers; add BloodBash findings import; update walkthroughs, version support and demos |
 | 2026-12-08 — 1.3.0 | Native correlation checks, grouped evidence, agent interfaces and Python 3.15 support |
 | 2026-08-21 — 1.2.2 | Burp evidence timeouts and light-theme cards |
 

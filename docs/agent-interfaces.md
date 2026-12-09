@@ -1,6 +1,6 @@
 # tool2attackforge agent interfaces
 
-The latest published release is `1.3.0`; native reader corrections are prepared in source as `1.3.1.dev0`. It extends the existing `attackforge_converters` package; all user-facing converter names follow `<tool>2attackforge`.
+Release `1.3.1` includes the native reader corrections and BloodBash integration. It extends the existing `attackforge_converters` package; all user-facing converter names follow `<tool>2attackforge`.
 
 ## Layers and Python entry point
 
