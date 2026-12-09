@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "attackforge-converters"
-version = "1.3.3"
-description = "Reusable converters for AttackForge vulnerability imports"
+version = "1.3.4"
+description = "Turn security-tool findings into grouped AttackForge imports"
 readme = "README.md"
 requires-python = ">=3.15"
 

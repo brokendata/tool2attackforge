@@ -2,6 +2,10 @@
   <img src="docs/branding/tool2attackforge-logo.png" alt="tool2attackforge: converging inputs forged into a report" width="640">
 </p>
 
+[![Release](https://img.shields.io/github/v/release/brokendata/tool2attackforge)](https://github.com/brokendata/tool2attackforge/releases/latest)
+[![Python requirement](https://img.shields.io/badge/Python-3.15%2B-3776AB?logo=python&logoColor=white)](#installation)
+[![CI](https://github.com/brokendata/tool2attackforge/actions/workflows/ci.yml/badge.svg)](https://github.com/brokendata/tool2attackforge/actions/workflows/ci.yml)
+
 # tool2attackforge
 
 Convert security-tool findings into grouped AttackForge JSON with assets,
@@ -32,30 +36,14 @@ accepted inputs, a runnable example, an animated terminal replay and review step
 Commands follow `<tool>2attackforge`. The shared entry point is
 `tool2attackforge --format SOURCE`.
 
-## 🧩 Tool versions and test coverage
+## Supported inputs
 
-Verified on **2026-12-08**. These are the versions and input contracts checked
-for **tool2attackforge 1.3.1**. Native-reader additions require this release or
-newer; they are not included in the 1.3.0 packages.
+Each walkthrough explains the accepted formats and limits.
+See [supported versions and validation](docs/supported-versions.md) when checking
+an export from a particular tool. Confirm the generated file against your
+AttackForge import template before importing it.
 
-| Tool | Application version evidence | Export versions / validation |
-| --- | --- | --- |
-| SpiderFoot | **4.0.0** source reviewed | Correlation files, SQLite and native CLI/import contract tested with fixtures/mocks; no live installation run |
-| Burp Suite | **No numbered release validated** | Unversioned synthetic issue XML; HTTP evidence and endpoint grouping tested |
-| Prowler | **5.55.0** source reviewed | Native OCSF/ASFF JSON and CSV fixture tests; no live scan/export run |
-| PingCastle | **3.4.1.38** real report converted; **4.1.2.0** source reviewed | HealthcheckData XML; 66 real-report rules read, 45 exported, 21 zero-point rules skipped |
-| BloodHound / SharpHound | **Collector/application release unverified** | SharpHound export schemas **5 and 6**, JSON/ZIP fixtures; no graph-analysis parity claim |
-| AzureHound | **Collector release unverified**; pinned source revision reviewed | Azure export schema **5** and native JSONL wrapper fixtures |
-| BloodBash | **1.6.0** export code reviewed | Findings JSON/CSV and SARIF **2.1.0** fixtures; no analyzer run |
-
-Schema **5/6** and SARIF **2.1.0** are format versions, not tool application
-versions. Source inspection, fixture tests and real-report conversion are
-distinct validation levels. Other application releases are unverified; each
-[format walkthrough](#-choose-a-walkthrough) lists its exact coverage and limits.
-The AttackForge tenant/server version and live import compatibility have not
-been validated against a numbered release.
-
-## 🚀 Install
+## Installation
 
 Requires **Python 3.15 or newer**. Clone the current source to get the walkthroughs
 and sample files:
@@ -123,48 +111,17 @@ file contains only the AttackForge document. Conversion failures preserve an
 existing output file. See [field mappings](docs/FIELD_MAPPING.md) and each format's
 guide for options and limitations.
 
-## 🤖 Python, skills and MCP
+## 🤖 Use it with an assistant
 
-The shared Python API is `attackforge_converters.service.convert_request`.
-MCP adapters and skills call the same converter logic.
+Use the [converter skills](skills/tool2attackforge/SKILL.md) to guide conversion
+and review. [Assistant setup](docs/assistant-workflows.md) covers installing the
+skills; [Python and MCP integration](docs/agent-interfaces.md) covers automation.
+Conversion prepares a file. Importing it into AttackForge is a separate action.
 
-- [Python/MCP integration guide](docs/agent-interfaces.md)
-- [Request schema](schemas/conversion-request.schema.json) · [Result schema](schemas/conversion-result.schema.json)
-- [MCP contracts](schemas/mcp-tools.json)
-- [Common converter workflow](skills/tool2attackforge/SKILL.md)
-- Source skills: [SpiderFoot](skills/spiderfoot2attackforge/SKILL.md), [Burp](skills/burp2attackforge/SKILL.md), [Prowler](skills/prowler2attackforge/SKILL.md), [PingCastle](skills/pingcastle2attackforge/SKILL.md), [BloodHound](skills/bloodhound2attackforge/SKILL.md), [AzureHound](skills/azurehound2attackforge/SKILL.md), [BloodBash](skills/bloodbash2attackforge/SKILL.md)
+## Contributing
 
-The source tree contains eight skill definitions: one common workflow and one
-for each converter. Install the desired skill folders through your agent's skill
-installation process; copying documentation does not register an MCP server.
-Release **1.3.2** includes all eight definitions in the source archive and a
-dedicated `tool2attackforge-skills-1.3.2.zip` download on
-[GitHub Releases](https://github.com/brokendata/tool2attackforge/releases/tag/v1.3.2).
-Extract the skills ZIP and install the desired folders with your agent. The
-wheel installs the converter commands; skill definitions are supplied separately.
-The older 1.3.1 archives contain only the common and SpiderFoot skills.
-All source workflows call the same shared Python API or MCP tool2attackforge tool;
-their skill names do not imply additional MCP tools.
-
-MCP host registration and skill installation are separate steps. No MCP server
-or AttackForge import is deployed automatically.
-
-## ✅ Development and validation
-
-```sh
-python3.15 -m venv .venv
-. .venv/bin/activate
-python -m pip install -e '.[test]'
-python -m unittest discover -s tests -v
-python scripts/check_repository.py
-python scripts/record_walkthroughs.py
-```
-
-On Windows PowerShell, activate with `.venv\Scripts\Activate.ps1` instead.
-The suite covers native report parsing and the shared framework. CI checks Python 3.15, package builds and installed
-entry points. See the [validation checklist](docs/deployment-validation.md).
-Terminal demos are reproducible; see [sample and demo maintenance](examples/README.md).
-Live SpiderFoot and AttackForge tenant compatibility still need validation.
+See [development and validation](docs/development.md) for setup, tests, package
+checks, and rebuilding the walkthroughs.
 
 ## 📝 Changelog
 
@@ -172,6 +129,7 @@ Newest changes first. See [CHANGELOG.md](CHANGELOG.md) for full history.
 
 | Date | Changes |
 | --- | --- |
+| 2026-12-09 — 1.3.4 | Clearer conversion guides, assistant setup and release/Python/CI information |
 | 2026-12-09 — 1.3.3 | Project logo, terminal branding and refreshed walkthrough animations |
 | 2026-12-09 — 1.3.2 | Dedicated skills for all seven converters plus the common workflow; downloadable skills bundle |
 | 2026-12-08 — 1.3.1 | Restore native XML/JSON/CSV/ZIP readers; add BloodBash findings import; update walkthroughs, version support and demos |

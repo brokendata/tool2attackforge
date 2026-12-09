@@ -1,4 +1,4 @@
-include README.md CHANGELOG.md
+include README.md CHANGELOG.md AGENTS.md
 include *2attackforge.py
 recursive-include docs *.md *.gif *.png *.txt *.json
 recursive-include examples *.md *.json *.xml

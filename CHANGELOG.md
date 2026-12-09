@@ -1,6 +1,10 @@
 # Changelog
 
-Changes are listed newest first. Unreleased entries do not represent a published release.
+## [1.3.4] — 2026-12-09
+
+- Compact release, Python, and CI info bar.
+- Easier-to-find conversion walkthroughs and assistant setup.
+
 
 ## [1.3.3] — 2026-12-09
 

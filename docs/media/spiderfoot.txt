@@ -6,7 +6,7 @@ $ python3 spiderfoot2attackforge.py --banner
        \_____/
       /_______\
 
-  tool2attackforge  v1.3.3
+  tool2attackforge  v1.3.4
 
 $ python3 spiderfoot2attackforge.py \
   examples/spiderfoot/correlations.json -o work/demo/spiderfoot.json

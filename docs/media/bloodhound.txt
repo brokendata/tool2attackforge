@@ -6,7 +6,7 @@ $ python3 bloodhound2attackforge.py --banner
        \_____/
       /_______\
 
-  tool2attackforge  v1.3.3
+  tool2attackforge  v1.3.4
 
 $ python3 bloodhound2attackforge.py \
   examples/bloodhound/users.json -o work/demo/bloodhound.json
