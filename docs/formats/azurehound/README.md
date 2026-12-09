@@ -4,6 +4,23 @@
 
 [AzureHound](https://github.com/SpecterOps/AzureHound) collects Microsoft Entra ID and Azure relationship data for BloodHound analysis.
 
+## 🧩 Version support and testing
+
+Verified on **2026-12-08** against the current review source.
+
+| Item | Supported or verified scope |
+| --- | --- |
+| Export schema version tested | **Azure schema 5**, plus native `kind`/`data` JSONL wrappers |
+| Tool release tested | **Not established**; schema 5 is not the AzureHound application version |
+| Source reference | [Pinned AzureHound revision `7f690c6`](https://github.com/SpecterOps/AzureHound/tree/7f690c644869165cbd120d76194ac34d6656bb5c); its application version is injected at build time |
+| Validation performed | Synthetic native-shape fixtures for ownership/role records, inventory, empty arrays, malformed wrappers and unsupported kinds |
+| Live-version status | No AzureHound collection was run. Other envelope schema versions are rejected; unversioned JSONL is validated by record structure |
+
+Application release numbers, export schema numbers and fixture coverage are
+listed separately. A parser test does not certify every release producing a
+similar format. See the [project version matrix](../../../README.md#-tool-versions-and-test-coverage)
+and [native verification record](../../native-formats.md).
+
 ## 🎬 Watch a native-file conversion
 
 ![Animated AzureHound sample conversion](../../media/azurehound.gif)

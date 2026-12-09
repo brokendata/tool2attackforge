@@ -4,6 +4,22 @@
 
 [Prowler](https://github.com/prowler-cloud/prowler) checks cloud environments for security and compliance issues.
 
+## 🧩 Version support and testing
+
+Verified on **2026-12-08** against the current review source.
+
+| Item | Supported or verified scope |
+| --- | --- |
+| Tool version reviewed | **5.55.0** ([package version](https://github.com/prowler-cloud/prowler/blob/4756a6f43e0c8410a5a4ca2d937c37e180e7cf52/pyproject.toml)) |
+| Input contract tested | Native OCSF JSON, ASFF JSON and CSV as defined by the inspected output writers |
+| Validation performed | Synthetic native-shape fixtures covering nested fields, PASS/FAIL, manual checks, muted/suppressed rows and grouping |
+| Live-version status | Prowler 5.55.0 source inspected; no Prowler scan/export run performed. Other releases are unverified |
+
+Application release numbers, export schema numbers and fixture coverage are
+listed separately. A parser test does not certify every release producing a
+similar format. See the [project version matrix](../../../README.md#-tool-versions-and-test-coverage)
+and [native verification record](../../native-formats.md).
+
 ## 🎬 Watch a native-file conversion
 
 ![Animated Prowler sample conversion](../../media/prowler.gif)

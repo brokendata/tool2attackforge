@@ -41,3 +41,10 @@ Expected results:
 | AzureHound | 1 | 2 | Two native AzureHound ownership payloads |
 
 [Back to the format guides](../README.md#-choose-a-walkthrough).
+
+## Producer versions
+
+Synthetic samples model the source versions and export schemas listed in the
+[tool version matrix](../README.md#-tool-versions-and-test-coverage). A synthetic
+version field is sample metadata, not proof that the producer was run. See each
+format README for real-report, fixture and source-inspection coverage.

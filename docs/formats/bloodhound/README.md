@@ -4,6 +4,23 @@
 
 [BloodHound](https://github.com/SpecterOps/BloodHound) models identity relationships and attack paths for access and privilege analysis.
 
+## 🧩 Version support and testing
+
+Verified on **2026-12-08** against the current review source.
+
+| Item | Supported or verified scope |
+| --- | --- |
+| Export schema versions tested | **SharpHound JSON schema 5 and 6**, including collector ZIP input |
+| Tool release tested | **Not established**; schema 5/6 are export schema numbers, not SharpHound or BloodHound application releases |
+| Source reference | [Pinned BloodHound collector fixtures](https://github.com/SpecterOps/BloodHound/tree/835f62f2546d0f12b43eaf23409192bd458e3ee6/cmd/api/src/services/graphify/fixtures) |
+| Validation performed | Synthetic native-shape fixtures for flags, ACLs, delegation, sessions, ZIP handling and incomplete collection |
+| Live-version status | No live SharpHound collection or BloodHound analysis parity run; schemas other than 5/6 are rejected |
+
+Application release numbers, export schema numbers and fixture coverage are
+listed separately. A parser test does not certify every release producing a
+similar format. See the [project version matrix](../../../README.md#-tool-versions-and-test-coverage)
+and [native verification record](../../native-formats.md).
+
 ## 🎬 Watch a native-file conversion
 
 ![Animated BloodHound sample conversion](../../media/bloodhound.gif)

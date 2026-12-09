@@ -6,6 +6,22 @@
 SharpHound/AzureHound analyzer. It builds a graph and reports heuristic AD/Entra
 findings and attack paths without requiring a BloodHound server.
 
+## 🧩 Version support and testing
+
+Verified on **2026-12-08** against the current review source.
+
+| Item | Supported or verified scope |
+| --- | --- |
+| Tool version reviewed | **1.6.0** ([package version](https://github.com/SquidSec/BloodBash/blob/0a7339b6171d9fa4a8150a67dbe3f40195c79894/pyproject.toml)) |
+| Input contract tested | Native findings JSON (`findings_raw` preferred), CSV and SARIF **2.1.0** |
+| Validation performed | Synthetic export fixtures for raw/collapsed rows, source priority, unresolved assets, SARIF suppression and CLI/API/MCP equivalence |
+| Live-version status | BloodBash 1.6.0 export code inspected; its analyzer was not executed. Other releases are unverified; SARIF 2.1.0 is a format version |
+
+Application release numbers, export schema numbers and fixture coverage are
+listed separately. A parser test does not certify every release producing a
+similar format. See the [project version matrix](../../../README.md#-tool-versions-and-test-coverage)
+and [native verification record](../../native-formats.md).
+
 ## 🎬 Watch a conversion
 
 ![BloodBash native findings conversion](../../media/bloodbash.gif)

@@ -4,6 +4,23 @@
 
 [PingCastle](https://github.com/netwrix/pingcastle) assesses Active Directory security posture and reports risk rules.
 
+## 🧩 Version support and testing
+
+Verified on **2026-12-08** against the current review source.
+
+| Item | Supported or verified scope |
+| --- | --- |
+| Real report version tested | **3.4.1.38**, from the original report's `EngineVersion` |
+| Additional source reviewed | **4.1.2.0** ([assembly version](https://github.com/netwrix/pingcastle/blob/e6c076111ec388483434a6eaeab006a26c0f9229/CommonFiles/CommonAssemblyInfo.cs)); source inspection only |
+| Input contract tested | Native `HealthcheckData` XML, including namespace-qualified and empty-rule fixtures |
+| Validation performed | The 3.4.1.38 report converted 66 rules into 45 positive-point findings; 21 zero-point rules skipped. Synthetic fixtures cover invalid XML and zero findings |
+| Live-version status | Report conversion tested; PingCastle was not executed. A real 4.1.2.0 report and other releases remain unverified |
+
+Application release numbers, export schema numbers and fixture coverage are
+listed separately. A parser test does not certify every release producing a
+similar format. See the [project version matrix](../../../README.md#-tool-versions-and-test-coverage)
+and [native verification record](../../native-formats.md).
+
 ## 🎬 Watch a native-file conversion
 
 ![Animated PingCastle sample conversion](../../media/pingcastle.gif)
