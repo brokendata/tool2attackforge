@@ -25,3 +25,6 @@ Group by rule ID and preserve linked events, correlation IDs, original risk, ref
 CLI equivalent: `python -m attackforge_converters.converters.spiderfoot2attackforge --db-path DB --scan-id ID --sf-path SF --sf-python PYTHON --sf-data-path DATA --output REVIEW.json --json-result`.
 
 For MCP, use the host-provided `spiderfoot2attackforge` contract. Installation/interpreter settings belong to the host, not tool arguments. The adapter calls the same core API. Importing into AttackForge and publishing code are separate actions requiring user authorization. Consult the framework's `docs/agent-interfaces.md` for request/result schemas, deployment limits, and importer compatibility checks.
+
+
+This is the SpiderFoot-specific workflow in the seven-converter toolset. Use the common tool2attackforge skill to select another source. Upstream SpiderFoot 4.0.0 interfaces were inspected and modeled in fixture/mocked subprocess tests; no live installed runtime was exercised. Read the framework's docs/formats/spiderfoot/README.md for version evidence and native deployment limits.
