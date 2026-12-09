@@ -6,7 +6,7 @@ $ python3 bloodbash2attackforge.py --banner
        \_____/
       /_______\
 
-  tool2attackforge  v1.3.2
+  tool2attackforge  v1.3.3
 
 $ python3 bloodbash2attackforge.py \
   examples/bloodbash/report.json -o work/demo/bloodbash.json

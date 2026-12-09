@@ -79,8 +79,7 @@ The package is named `attackforge-converters`; remove it with
 
 ## 🔥 Terminal identity
 
-These banner options are available in the current source revision; they are not
-in the already-published 1.3.2 packages.
+These banner options are included in **1.3.3 and newer**.
 
 Show the forge mark and installed version:
 
@@ -173,6 +172,7 @@ Newest changes first. See [CHANGELOG.md](CHANGELOG.md) for full history.
 
 | Date | Changes |
 | --- | --- |
+| 2026-12-09 — 1.3.3 | Project logo, terminal branding and refreshed walkthrough animations |
 | 2026-12-09 — 1.3.2 | Dedicated skills for all seven converters plus the common workflow; downloadable skills bundle |
 | 2026-12-08 — 1.3.1 | Restore native XML/JSON/CSV/ZIP readers; add BloodBash findings import; update walkthroughs, version support and demos |
 | 2026-12-08 — 1.3.0 | Native correlation checks, grouped evidence, agent interfaces and Python 3.15 support |

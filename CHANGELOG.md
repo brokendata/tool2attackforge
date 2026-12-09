@@ -2,7 +2,7 @@
 
 Changes are listed newest first. Unreleased entries do not represent a published release.
 
-## [Unreleased]
+## [1.3.3] — 2026-12-09
 
 - Refresh all seven terminal animations, static views and transcripts with an explicit banner followed by the native sample conversion.
 

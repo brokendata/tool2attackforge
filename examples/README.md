@@ -56,4 +56,4 @@ sample conversion. Both commands and their real output are recorded in order.
 The banner is explicitly requested because the recorder captures output through
 pipes; automatic banners remain suppressed in automated conversions. Regenerate
 transcripts before rendering the GIF/PNG views so their installed version stays
-current. The new branded replays require the source revision with banner support.
+current. The branded replays require tool2attackforge 1.3.3 or newer.
