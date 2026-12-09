@@ -1,0 +1,128 @@
+[
+  {
+    "status_code": "FAIL",
+    "status_id": 1,
+    "severity": "High",
+    "metadata": {
+      "event_code": "s3_public"
+    },
+    "finding_info": {
+      "uid": "finding-bucket-a",
+      "title": "Public access is blocked",
+      "desc": "The **bucket** should restrict public access."
+    },
+    "status_detail": "bucket-a permits public access.",
+    "risk_details": "Data could be read publicly.",
+    "remediation": {
+      "desc": "Restrict access.",
+      "references": [
+        "https://example.test/fix"
+      ]
+    },
+    "resources": [
+      {
+        "uid": "arn:test:bucket-a",
+        "name": "bucket-a",
+        "data": {
+          "metadata": {
+            "name": "bucket-a"
+          }
+        },
+        "region": "test-1"
+      }
+    ],
+    "cloud": {
+      "provider": "aws"
+    },
+    "unmapped": {
+      "scan_id": "scan-test",
+      "categories": [
+        "storage"
+      ]
+    }
+  },
+  {
+    "status_code": "FAIL",
+    "status_id": 1,
+    "severity": "High",
+    "metadata": {
+      "event_code": "s3_public"
+    },
+    "finding_info": {
+      "uid": "finding-bucket-b",
+      "title": "Public access is blocked",
+      "desc": "The **bucket** should restrict public access."
+    },
+    "status_detail": "bucket-b permits public access.",
+    "risk_details": "Data could be read publicly.",
+    "remediation": {
+      "desc": "Restrict access.",
+      "references": [
+        "https://example.test/fix"
+      ]
+    },
+    "resources": [
+      {
+        "uid": "arn:test:bucket-b",
+        "name": "bucket-b",
+        "data": {
+          "metadata": {
+            "name": "bucket-b"
+          }
+        },
+        "region": "test-1"
+      }
+    ],
+    "cloud": {
+      "provider": "aws"
+    },
+    "unmapped": {
+      "scan_id": "scan-test",
+      "categories": [
+        "storage"
+      ]
+    }
+  },
+  {
+    "status_code": "PASS",
+    "status_id": 1,
+    "severity": "High",
+    "metadata": {
+      "event_code": "s3_public"
+    },
+    "finding_info": {
+      "uid": "finding-safe",
+      "title": "Public access is blocked",
+      "desc": "The **bucket** should restrict public access."
+    },
+    "status_detail": "safe permits public access.",
+    "risk_details": "Data could be read publicly.",
+    "remediation": {
+      "desc": "Restrict access.",
+      "references": [
+        "https://example.test/fix"
+      ]
+    },
+    "resources": [
+      {
+        "uid": "arn:test:safe",
+        "name": "safe",
+        "data": {
+          "metadata": {
+            "name": "safe"
+          }
+        },
+        "region": "test-1"
+      }
+    ],
+    "cloud": {
+      "provider": "aws"
+    },
+    "unmapped": {
+      "scan_id": "scan-test",
+      "categories": [
+        "storage"
+      ]
+    }
+  }
+]

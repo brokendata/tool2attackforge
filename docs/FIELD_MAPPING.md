@@ -15,7 +15,7 @@ with the intended AttackForge instance before import.
 | `attack_scenario` | Source risk/impact where available, otherwise a source-aware scenario |
 | `remediation_recommendation` | Source remediation only; reference lists are removed |
 | `proof_of_concept` | Source evidence, reproduction detail, status detail, or validation steps |
-| `cvss_v3.1_vector` | SpiderFoot: empty unless justified by cvss_rationale; other sources retain legacy inference. Supplied 3.0 base vectors normalize to 3.1 |
+| `cvss_v3.1_vector` | Native PingCastle/Prowler/graph/BloodBash: unassessed (empty). SpiderFoot: empty unless justified by cvss_rationale. Burp and optional legacy flat inputs retain prior inference. Supplied 3.0 base vectors normalize to 3.1 |
 | `custom_fields.references` | Supplied URL references preserved; defaults fill missing references under the exact tenant field key `references` |
 | `affected_assets[].custom_fields.finding_types` | Exact tenant option value supplied by `--testing-type`; Burp defaults to `web_application` |
 | `import_source` | Source module name |
@@ -34,3 +34,15 @@ with the intended AttackForge instance before import.
 
 Testing-type values are tenant-defined select values. The converter does not
 invent values for non-Burp modules; pass the exact configured value.
+
+## Native readers added after 1.3.0
+
+PingCastle groups positive-point XML rules by RiskId and uses DomainFQDN as the
+asset. Prowler groups failures by native check ID. SharpHound and AzureHound
+emit selected informational observations with complete source evidence.
+BloodBash groups analyzed findings by category and prefers findings_raw over
+collapsed summaries. Its score maps to priority (9–10 Critical, 7–<9 High,
+4–<7 Medium, >0–<4 Low, 0 Informational), never CVSS. Native BloodBash reports
+lack structured affected-object identifiers: unresolved labels are excluded from
+assets_count. assessment_target is an optional user-supplied scope label.
+See [native coverage](native-formats.md) for exact boundaries.

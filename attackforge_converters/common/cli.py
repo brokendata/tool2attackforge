@@ -12,7 +12,7 @@ from .validation import validate_document
 
 def parser(source: str, description: str, sqlite: bool = False) -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(description=description)
-    p.add_argument("input", nargs="?", help="Source JSON or CSV file")
+    p.add_argument("input", nargs="?", help="Native source report (see the format walkthrough)")
     p.add_argument("-o", "--output", "--af-output-json", required=True, help="AttackForge JSON output")
     p.add_argument("--project-id", "--af-project-id")
     p.add_argument("--output-format", choices=("wrapped", "list"), default="list")

@@ -1,0 +1,5 @@
+$ python3 bloodbash2attackforge.py \
+  examples/bloodbash/report.json -o work/demo/bloodbash.json
+INFO Wrote 1 findings affecting 0 assets to work/demo/bloodbash.json (success)
+WARNING The export does not attest which checks ran or whether collection/analysis was complete. Empty results are unknown, not proof of a clean assessment.
+WARNING One or more findings have unresolved assets; placeholder labels are excluded from assets_count and require review.

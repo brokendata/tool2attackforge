@@ -1,4 +1,4 @@
 $ python3 bloodhound2attackforge.py \
-  examples/bloodhound/findings.json -o work/demo/bloodhound.json
+  examples/bloodhound/users.json -o work/demo/bloodhound.json
 INFO Wrote 1 findings affecting 2 assets to work/demo/bloodhound.json (success)
-WARNING Legacy converter semantics retained; inferred CVSS and source-format coverage require analyst review.
+WARNING Collector ingestion reports selected native flags, control ACLs and delegation observations. It does not reproduce BloodHound attack-path analysis; inventory is not proof of a clean environment.

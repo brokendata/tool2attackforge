@@ -1,9 +1,9 @@
 # Walkthrough samples and terminal demos
 
-These examples contain synthetic data. They exercise the converter interfaces;
-they are not reports from real assessments or promises of native vendor format
-coverage. The Prowler, PingCastle, BloodHound and AzureHound JSON files are
-flattened finding lists prepared for the current mappings.
+These examples contain synthetic data shaped like the tools' native exports:
+PingCastle XML, Prowler OCSF JSON, SharpHound JSON, AzureHound wrappers,
+BloodBash findings JSON, Burp XML and SpiderFoot correlation JSON. Older
+`findings.json` samples demonstrate optional legacy compatibility only.
 
 Run from the repository root with Python 3.15 or newer:
 
@@ -11,7 +11,7 @@ Run from the repository root with Python 3.15 or newer:
 python3 scripts/record_walkthroughs.py
 ```
 
-The recorder runs all six source-specific CLIs, checks grouping/asset counts,
+The recorder runs all seven source-specific CLIs, checks grouping/asset counts,
 and writes their actual output under `docs/media/`. Temporary output locations
 are replaced with the documented `work/demo/...` paths in the transcripts.
 No scans, network calls, native correlation runs or imports are performed.
@@ -35,8 +35,9 @@ Expected results:
 | SpiderFoot | 1 | 2 | Two observations under one rule |
 | Burp | 1 | 1 | Two endpoint components |
 | Prowler | 1 | 2 | Two sample storage resources |
-| PingCastle | 1 | 2 | Two example domains |
-| BloodHound | 1 | 2 | Two reviewed sample objects |
-| AzureHound | 1 | 2 | Two example cloud objects |
+| PingCastle | 1 | 1 | Native XML risk rule and domain |
+| BloodHound | 1 | 2 | Two native SharpHound user properties |
+| BloodBash | 1 | 0 | Two raw findings; asset identities unresolved in source |
+| AzureHound | 1 | 2 | Two native AzureHound ownership payloads |
 
 [Back to the format guides](../README.md#-choose-a-walkthrough).

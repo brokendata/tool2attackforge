@@ -4,6 +4,13 @@ Changes are listed newest first. Unreleased entries do not represent a published
 
 ## [Unreleased]
 
+- Restore native PingCastle HealthcheckData XML, Prowler OCSF/ASFF JSON and native CSV, SharpHound JSON/ZIP, and AzureHound JSON/JSONL readers.
+- Add bloodbash2attackforge for native findings JSON/CSV/SARIF; prefer raw findings over collapsed summaries and flag unresolved assets.
+- Keep native observations and heuristic scores separate from CVSS; report incomplete graph coverage and unsupported schemas explicitly.
+- Replace manual-flattening walkthroughs and terminal demos with native-file examples; add regression tests.
+- Published 1.3.0 packages and tag are unchanged; these corrections await a subsequent release.
+
+
 ### Added
 
 - Dedicated SpiderFoot, Burp, Prowler, PingCastle, BloodHound and AzureHound walkthroughs with upstream links and explicit input limits.

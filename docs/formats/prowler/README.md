@@ -3,83 +3,62 @@
 [Back to tool2attackforge](../../../README.md)
 
 [Prowler](https://github.com/prowler-cloud/prowler) checks cloud environments for security and compliance issues.
-This page covers conversion of existing findings, not tool installation or scanning.
 
-## Watch a conversion
+## 🎬 Watch a native-file conversion
 
 ![Animated Prowler sample conversion](../../media/prowler.gif)
 
-The replay uses real converter output and synthetic examples, not a live assessment.
+Actual converter output using synthetic native-format data; no live scan or import.
 [Static view](../../media/prowler.png) · [Text transcript](../../media/prowler.txt).
 
-## 1. Prepare the input
+## 📥 Convert the native output
 
-Use flattened finding JSON or CSV. The converter recognizes common check, resource, risk, evidence and remediation fields. It is not a universal parser for nested vendor or OCSF exports.
+Use the original **OCSF JSON**, **ASFF JSON**, or native **CSV** export. Native CSV uses semicolons; comma-delimited exports are also accepted. No flattening step is needed.
 
-Select the findings you intend to report and flatten them into one object per affected resource. Filter passed, informational or suppressed checks according to your assessment: the current converter does **not** filter records by PASS/FAIL status.
+```sh
+python3 prowler2attackforge.py /path/to/prowler-output.ocsf.json -o review.json --json-result
+```
 
-| Field aliases | Purpose |
-| --- | --- |
-| `CheckTitle` | Finding title and grouping key |
-| `ResourceUid / ResourceArn / ResourceId` | Affected resource |
-| `Severity` | Source priority |
-| `Risk / Description` | Finding description |
-| `Remediation / Recommendation` | Remediation text |
-| `Evidence / StatusExtended` | Supporting detail |
-| `CheckID / FindingUniqueId` | Source identifier |
-| `References` | Reference URL list |
+OCSF reads `finding_info`, `status_code`, `status_detail`, `risk_details`, `resources`, `remediation` and `unmapped`. ASFF reads `GeneratorId`, `Compliance`, `Resources`, `Severity` and `Remediation`. CSV reads its native uppercase column names.
 
-See the complete [sample JSON](../../../examples/prowler/findings.json).
-The sample has two affected assets under the same finding title. All identifiers
-and evidence are synthetic.
+Only failed checks are exported. PASS, MANUAL and muted/suppressed rows are skipped; manual checks generate an unassessed-coverage warning. OCSF `status_id` represents finding lifecycle, so it is not used as a PASS/FAIL substitute. Suppressed OCSF findings and suppressed/archived ASFF findings are excluded.
 
-## 2. Convert the sample
+Grouping uses the stable check ID. Titles append `(failed check)` because source check titles can state the desired secure condition. Native descriptions, resource IDs, account/region context, failure evidence, remediation and references are preserved. Prowler severity supplies priority; **CVSS stays unassessed**. An unrecognized check status or missing identity fails rather than creating an Unknown asset finding.
 
-Run from the repository root with Python 3.15 or newer.
-[Install instructions](../../../README.md#-install).
+## 🧪 Try the included sample
+
+With [Python 3.15 or newer installed](../../../README.md#-install), run from the repository root:
 
 ```sh
 python3 prowler2attackforge.py \
-  examples/prowler/findings.json -o work/demo/prowler.json
+  examples/prowler/ocsf.json -o work/demo/prowler.json
 ```
 
-Expected result: **one grouped finding, two assets**. To convert your normalized
-file, replace the sample path. The shared command is equivalent:
+Expected: **one grouped finding, two resources; one passed check skipped**. [Inspect the synthetic input](../../../examples/prowler/ocsf.json).
+The shared command is equivalent:
 
 ```sh
 python3 tool2attackforge.py --format prowler \
-  examples/prowler/findings.json -o work/demo/prowler.json --json-result
+  examples/prowler/ocsf.json -o work/demo/prowler.json --json-result
 ```
 
-`--json-result` prints a separate result envelope; the output file stays an
-AttackForge document. Source records are grouped by title unless `--no-group`
-is supplied. CSV accepts the same aliases; use JSON for nested text, URL lists
-and detailed evidence.
+The output file is the AttackForge document. `--json-result` prints a separate
+status envelope with detected input format, counts, warnings and errors.
+Use `--no-group` to retain individual source instances.
 
-## 3. Review the output
+## 🔎 Review and import
 
 ```sh
 python3 -m json.tool work/demo/prowler.json
 ```
 
-Confirm that only intended findings were included, that each resource identifier is correct, and that account/region context and per-resource evidence were retained. Findings with the same title are grouped; use --no-group to separate records.
+Review affected assets, complete evidence, priority and references against the
+original report. Import using the vulnerability JSON template for your
+[AttackForge](https://attackforge.com/) instance; validate its handling of grouped
+assets and unassessed CVSS. Conversion does not upload results.
+[Field mapping](../../FIELD_MAPPING.md) · [Native coverage and verification](../../native-formats.md).
 
-This converter retains legacy source-priority-to-CVSS defaults and emits a
-warning. Review the vector and demonstrated impact before importing. An explicit
-source vector is syntactically validated; that does not verify its correctness.
-References are retained, with generic source defaults where needed.
-
-## 4. Import into AttackForge
-
-Use the vulnerability JSON import supported by your [AttackForge](https://attackforge.com/)
-instance. Validate a sample against its current template, including grouped
-assets, reference custom fields and CVSS. Conversion prepares the file but does
-not upload it. See the [field mapping](../../FIELD_MAPPING.md).
-
-## Troubleshooting
-
-If an export produces generic titles or Unknown asset, normalize its field names to the table above. A valid JSON document alone does not prove that its vendor-specific shape was understood.
-
-An empty input list yields `no_findings`; it does not mean the environment is
-secure. Invalid records or output errors return an error and preserve an existing
-output file. Review sensitive source evidence before sharing exports.
+Legacy flat JSON/CSV finding records remain available for compatibility, with a
+warning. They are optional and are not required for native input. Invalid input
+returns an error and preserves an existing output file. A zero converted count
+never establishes that an environment is secure.

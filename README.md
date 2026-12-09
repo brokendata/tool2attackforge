@@ -19,10 +19,11 @@ accepted inputs, a runnable example, an animated terminal replay and review step
 | --- | --- | --- |
 | SpiderFoot | [🕷️ SpiderFoot → AttackForge](docs/formats/spiderfoot/README.md) | Correlation JSON/CSV or a finished SQLite scan |
 | Burp Suite | [📸 Burp → AttackForge](docs/formats/burp/README.md) | Issue XML, with optional HTTP evidence |
-| Prowler | [☁️ Prowler → AttackForge](docs/formats/prowler/README.md) | Flattened finding JSON/CSV |
-| PingCastle | [🏰 PingCastle → AttackForge](docs/formats/pingcastle/README.md) | Flattened rule/domain findings; not native XML |
-| BloodHound | [🩸 BloodHound → AttackForge](docs/formats/bloodhound/README.md) | Reviewed finding/query records; not raw graphs |
-| AzureHound | [🔷 AzureHound → AttackForge](docs/formats/azurehound/README.md) | Reviewed cloud findings; not raw collector data |
+| Prowler | [☁️ Prowler → AttackForge](docs/formats/prowler/README.md) | Native OCSF/ASFF JSON or CSV |
+| PingCastle | [🏰 PingCastle → AttackForge](docs/formats/pingcastle/README.md) | Native HealthcheckData XML |
+| BloodHound | [🩸 BloodHound → AttackForge](docs/formats/bloodhound/README.md) | Native SharpHound JSON/ZIP (schema 5/6) |
+| BloodBash | [🦑 BloodBash → AttackForge](docs/formats/bloodbash/README.md) | Native analyzed findings JSON, CSV or SARIF |
+| AzureHound | [🔷 AzureHound → AttackForge](docs/formats/azurehound/README.md) | Native collector JSON/JSONL (schema 5) |
 
 Commands follow `<tool>2attackforge`. The shared entry point is
 `tool2attackforge --format SOURCE`.
@@ -67,7 +68,9 @@ or [choose another format](#-choose-a-walkthrough).
 - Validate output against your AttackForge instance's current import template.
 - Check affected assets, evidence, references and CVSS before importing.
 - SpiderFoot reconnaissance defaults to Informational with CVSS unassessed.
-- Other converters retain documented CVSS defaults and input-format limits.
+- Native PingCastle, Prowler and graph observations leave CVSS unassessed.
+- BloodBash scores express heuristic priority, not CVSS; affected-object IDs need review.
+- Collector imports report bounded observations; BloodBash imports analyzed findings.
 - Native SpiderFoot reruns can append rows; inspect partial results after failures.
 - Review exported evidence for sensitive data before sharing.
 
@@ -101,7 +104,7 @@ python scripts/record_walkthroughs.py
 ```
 
 On Windows PowerShell, activate with `.venv\Scripts\Activate.ps1` instead.
-The suite contains 45 tests. CI checks Python 3.15, package builds and installed
+The suite covers native report parsing and the shared framework. CI checks Python 3.15, package builds and installed
 entry points. See the [validation checklist](docs/deployment-validation.md).
 Terminal demos are reproducible; see [sample and demo maintenance](examples/README.md).
 Live SpiderFoot and AttackForge tenant compatibility still need validation.
@@ -112,7 +115,7 @@ Newest changes first. See [CHANGELOG.md](CHANGELOG.md) for full history.
 
 | Date | Changes |
 | --- | --- |
-| Unreleased | Six format walkthroughs, runnable samples and animated terminal demos; AttackForge introduction |
+| Unreleased | Restore native XML/JSON/CSV/ZIP readers; add BloodBash findings import; update walkthroughs and demos |
 | 2026-12-08 — 1.3.0 | Native correlation checks, grouped evidence, agent interfaces and Python 3.15 support |
 | 2026-08-21 — 1.2.2 | Burp evidence timeouts and light-theme cards |
 

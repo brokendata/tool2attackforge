@@ -1,6 +1,6 @@
 # tool2attackforge agent interfaces
 
-This release is `1.3.0`. It extends the existing `attackforge_converters` package; all user-facing converter names follow `<tool>2attackforge`.
+The latest published release is `1.3.0`; native reader corrections are prepared in source as `1.3.1.dev0`. It extends the existing `attackforge_converters` package; all user-facing converter names follow `<tool>2attackforge`.
 
 ## Layers and Python entry point
 
@@ -124,3 +124,14 @@ The framework output schema is a **local profile**, not verified as the current 
 - [Data path helper](https://github.com/smicallef/spiderfoot/blob/master/spiderfoot/helpers.py): `SPIDERFOOT_DATA` and default user data directory.
 
 These links point to moving upstream master. No real installed deployment was available for verification in this workspace. Fixtures model the inspected interfaces; they do not replace live deployment validation.
+
+## Native report requests
+
+All native readers use the same input-path request, with source set to
+pingcastle, prowler, bloodhound, azurehound or bloodbash. No intermediate finding
+file is required. Collector ZIPs stay inside the core reader; MCP accepts the
+ZIP file under an approved input root. The BloodBash source optionally accepts
+assessment_target as an explicit scope label. It is rejected for other sources.
+Native readers attach input_format, records_read, records_skipped and warnings.
+Collector-only empty results and empty BloodBash reports are unknown because
+analysis completeness is not attested. See [native formats](native-formats.md).

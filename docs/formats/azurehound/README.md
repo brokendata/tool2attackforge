@@ -2,85 +2,63 @@
 
 [Back to tool2attackforge](../../../README.md)
 
-[AzureHound](https://github.com/SpecterOps/AzureHound) collects Microsoft Entra ID and Azure relationship data for analysis in BloodHound.
-This page covers conversion of existing findings, not tool installation or scanning.
+[AzureHound](https://github.com/SpecterOps/AzureHound) collects Microsoft Entra ID and Azure relationship data for BloodHound analysis.
 
-## Watch a conversion
+## 🎬 Watch a native-file conversion
 
 ![Animated AzureHound sample conversion](../../media/azurehound.gif)
 
-The replay uses real converter output and synthetic examples, not a live assessment.
+Actual converter output using synthetic native-format data; no live scan or import.
 [Static view](../../media/azurehound.png) · [Text transcript](../../media/azurehound.txt).
 
-## 1. Prepare the input
+## 📥 Convert the native output
 
-Use flattened, analyst-reviewed findings or relationship records in JSON or CSV. The converter does **not** analyze a raw AzureHound collection or infer vulnerabilities from a cloud graph.
+Use the original **AzureHound JSON** output (`data` and `meta`, type `azure`, schema version 5), or the native **JSONL** wrapper stream containing `kind` and `data`. No manual normalization is needed.
 
-Review the collected permissions and relationships in the appropriate analysis workflow, then prepare one finding record per affected cloud object. Retain tenant context, original object IDs and evidence. No collector execution or graph query is performed here.
+```sh
+python3 azurehound2attackforge.py /path/to/azurehound-output.json -o review.json --json-result
+```
 
-| Field aliases | Purpose |
-| --- | --- |
-| `Name / Title / Finding / Relationship` | Finding title and grouping key |
-| `DisplayName / ObjectId` | Affected object label |
-| `TenantId` | Tenant context in notes |
-| `Severity` | Analyst-reviewed priority |
-| `Description / Details` | Finding background |
-| `Recommendation / Remediation` | Remediation text |
-| `Evidence / proof_of_concept` | Role/permission/relationship evidence |
-| `Id / ObjectId` | Original source identifier |
-| `References` | Reference URL list |
+The reader separates AZ object inventory from relationship records. Known native owner, membership, access-policy, contributor and role-assignment kinds are preserved as **Informational relationship observations**. Empty relationship arrays do not become findings. When available, inventory display names supplement the original target IDs. Principal IDs, role definitions, scope and complete nested payloads stay in evidence.
 
-See the complete [sample JSON](../../../examples/azurehound/findings.json).
-The sample has two affected assets under the same finding title. All identifiers
-and evidence are synthetic.
+CVSS remains unassessed. A permission can be legitimate: review the actor, effective scope and business need before assigning risk. This reader does not infer Azure attack paths or reproduce BloodHound analytics. Inventory-only or empty collections return `unknown`, not a clean assessment. Unsupported kinds, malformed wrappers, missing target identities and unsupported schema versions fail explicitly.
 
-## 2. Convert the sample
+For analyzed AD/Entra findings, use [BloodBash → AttackForge](../bloodbash/README.md).
 
-Run from the repository root with Python 3.15 or newer.
-[Install instructions](../../../README.md#-install).
+## 🧪 Try the included sample
+
+With [Python 3.15 or newer installed](../../../README.md#-install), run from the repository root:
 
 ```sh
 python3 azurehound2attackforge.py \
-  examples/azurehound/findings.json -o work/demo/azurehound.json
+  examples/azurehound/collection.json -o work/demo/azurehound.json
 ```
 
-Expected result: **one grouped finding, two assets**. To convert your normalized
-file, replace the sample path. The shared command is equivalent:
+Expected: **one grouped ownership observation, two groups**. [Inspect the synthetic input](../../../examples/azurehound/collection.json).
+The shared command is equivalent:
 
 ```sh
 python3 tool2attackforge.py --format azurehound \
-  examples/azurehound/findings.json -o work/demo/azurehound.json --json-result
+  examples/azurehound/collection.json -o work/demo/azurehound.json --json-result
 ```
 
-`--json-result` prints a separate result envelope; the output file stays an
-AttackForge document. Source records are grouped by title unless `--no-group`
-is supplied. CSV accepts the same aliases; use JSON for nested text, URL lists
-and detailed evidence.
+The output file is the AttackForge document. `--json-result` prints a separate
+status envelope with detected input format, counts, warnings and errors.
+Use `--no-group` to retain individual source instances.
 
-## 3. Review the output
+## 🔎 Review and import
 
 ```sh
 python3 -m json.tool work/demo/azurehound.json
 ```
 
-Check tenant and object IDs, effective role scope and the principal involved. The current mapping prefers DisplayName for asset labels: make labels unambiguous across objects and tenants. Confirm that grouped records describe the same condition.
+Review affected assets, complete evidence, priority and references against the
+original report. Import using the vulnerability JSON template for your
+[AttackForge](https://attackforge.com/) instance; validate its handling of grouped
+assets and unassessed CVSS. Conversion does not upload results.
+[Field mapping](../../FIELD_MAPPING.md) · [Native coverage and verification](../../native-formats.md).
 
-This converter retains legacy source-priority-to-CVSS defaults and emits a
-warning. Review the vector and demonstrated impact before importing. An explicit
-source vector is syntactically validated; that does not verify its correctness.
-References are retained, with generic source defaults where needed.
-
-## 4. Import into AttackForge
-
-Use the vulnerability JSON import supported by your [AttackForge](https://attackforge.com/)
-instance. Validate a sample against its current template, including grouped
-assets, reference custom fields and CVSS. Conversion prepares the file but does
-not upload it. See the [field mapping](../../FIELD_MAPPING.md).
-
-## Troubleshooting
-
-Do not pass a raw collector graph and assume its records are findings. Prepare the flattened records first; resolve duplicate display names before import.
-
-An empty input list yields `no_findings`; it does not mean the environment is
-secure. Invalid records or output errors return an error and preserve an existing
-output file. Review sensitive source evidence before sharing exports.
+Legacy flat JSON/CSV finding records remain available for compatibility, with a
+warning. They are optional and are not required for native input. Invalid input
+returns an error and preserves an existing output file. A zero converted count
+never establishes that an environment is secure.

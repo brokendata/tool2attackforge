@@ -90,7 +90,7 @@ class FrameworkTests(unittest.TestCase):
 
     def test_modular_registry(self):
         register_builtins()
-        self.assertEqual(available_formats(), ["azurehound", "bloodhound", "burp", "pingcastle", "prowler", "spiderfoot"])
+        self.assertEqual(available_formats(), ["azurehound", "bloodbash", "bloodhound", "burp", "pingcastle", "prowler", "spiderfoot"])
         self.assertEqual(get_module("blood-hound").name, "bloodhound")
 
     def test_cvss_reference_scores(self):

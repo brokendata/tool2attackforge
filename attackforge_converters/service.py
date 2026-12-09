@@ -11,10 +11,10 @@ from .common.validation import validate_document
 from .modules.builtin import register_builtins
 from .modules.registry import get_module
 
-SOURCES = ['azurehound', 'bloodhound', 'burp', 'pingcastle', 'prowler', 'spiderfoot']
+SOURCES = ['bloodbash', 'azurehound', 'bloodhound', 'burp', 'pingcastle', 'prowler', 'spiderfoot']
 PROPERTIES = {
     'source': {'enum': SOURCES},
-    **{k: {'type': 'string', 'minLength': 1} for k in ('input', 'db_path', 'scan_id', 'sf_path', 'sf_python', 'sf_data_path', 'project_id', 'testing_type')},
+    **{k: {'type': 'string', 'minLength': 1} for k in ('input', 'db_path', 'scan_id', 'sf_path', 'sf_python', 'sf_data_path', 'project_id', 'testing_type', 'assessment_target')},
     **{k: {'type': 'boolean'} for k in ('force_correlation', 'skip_correlation', 'no_group', 'include_structured_assets')},
     'correlation_timeout': {'type': 'number', 'exclusiveMinimum': 0},
     'output_format': {'enum': ['list', 'wrapped']},
@@ -43,6 +43,7 @@ RESULT_SCHEMA = {
         {'if': {'properties': {'status': {'enum': ['no_findings', 'unknown']}}}, 'then': {'properties': {'findings_count': {'const': 0}, 'assets_count': {'const': 0}}}},
     ],
 }
+REQUEST_SCHEMA['allOf'].append({'if': {'required': ['assessment_target']}, 'then': {'properties': {'source': {'const': 'bloodbash'}}}})
 NATIVE_FIELDS = ('scan_id', 'sf_path', 'sf_python', 'sf_data_path', 'force_correlation', 'skip_correlation', 'correlation_timeout')
 REQUEST_SCHEMA['allOf'].append({'if': {'anyOf': [{'required': [k]} for k in NATIVE_FIELDS]}, 'then': {'required': ['db_path']}})
 
@@ -70,15 +71,15 @@ def evaluate(args: Any, converter: Callable) -> ConversionResult:
         document = build_document(findings, getattr(args, 'project_id', None), getattr(args, 'output_format', 'list'), (getattr(args, 'include_structured_assets', False) or any(f.testing_type or f.asset_components for f in findings)) and not getattr(args, 'no_grouped_assets', False))
         validate_document(document)
         metadata = getattr(args, 'conversion_metadata', {})
-        unknown = metadata.get('correlation_state') == 'skipped_unknown'
-        warnings = []
-        if unknown:
+        unknown = metadata.get('correlation_state') == 'skipped_unknown' or (metadata.get('assessment_incomplete', False) and not findings)
+        warnings = list(metadata.get('warnings', []))
+        if metadata.get('correlation_state') == 'skipped_unknown':
             warnings.append('No stored correlations; execution was skipped. This is not evidence of a clean scan.')
         if metadata.get('correlation_state') == 'file_export_unverified':
             warnings.append('File conversion cannot verify native scan status or correlation completion.')
         if getattr(args, 'force_correlation', False) and metadata.get('correlations_before', 0):
             warnings.append('Native force reruns may append correlations; existing rows were retained and grouped in the export.')
-        if source != 'spiderfoot':
+        if source != 'spiderfoot' and not metadata.get('input_format'):
             warnings.append('Legacy converter semantics retained; inferred CVSS and source-format coverage require analyst review.')
         if any(a.startswith('Unresolved asset:') for f in findings for a in f.assets):
             warnings.append('One or more findings have unresolved assets; placeholder labels are excluded from assets_count and require review.')
@@ -113,6 +114,8 @@ def convert_request(request: dict) -> ConversionResult:
             raise ValueError('database input requires spiderfoot and scan_id')
         if request['source'] != 'spiderfoot' and any(k in request for k in ('scan_id', 'sf_path', 'sf_python', 'sf_data_path', 'force_correlation', 'skip_correlation', 'correlation_timeout')):
             raise ValueError('native options apply only to spiderfoot')
+        if 'assessment_target' in request and request['source'] != 'bloodbash':
+            raise ValueError('assessment_target applies only to bloodbash')
         if request.get('input') and any(k in request for k in NATIVE_FIELDS):
             raise ValueError('native options require database input')
         args = Namespace(input=None, db_path=None, no_group=False, testing_type=None, evidence_dir=None, evidence_format='html', evidence_timeout=30)

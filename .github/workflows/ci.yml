@@ -60,4 +60,5 @@ jobs:
           cd "${RUNNER_TEMP}"
           "${GITHUB_WORKSPACE}/.smoke-venv/bin/tool2attackforge" --list-formats
           "${GITHUB_WORKSPACE}/.smoke-venv/bin/spiderfoot2attackforge" --help
+          "${GITHUB_WORKSPACE}/.smoke-venv/bin/bloodbash2attackforge" --help
           "${GITHUB_WORKSPACE}/.smoke-venv/bin/python" -c "from importlib.metadata import version; from attackforge_converters import __version__; from attackforge_converters.service import convert_request; assert version('attackforge-converters') == __version__; assert convert_request({}).status == 'error'"
