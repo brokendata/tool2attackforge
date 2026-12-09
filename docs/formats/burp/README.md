@@ -6,6 +6,22 @@
 application security. This converter reads existing issue XML, groups related
 issues, and preserves endpoint-specific evidence.
 
+## 🧩 Version support and testing
+
+Verified on **2026-12-08** for **tool2attackforge 1.3.1**.
+
+| Item | Supported or verified scope |
+| --- | --- |
+| Tool version tested | **Not established**; no numbered Burp Suite release has been validated |
+| Input contract tested | Burp issue XML, including base64 HTTP messages and grouped endpoints |
+| Validation performed | Synthetic XML fixtures; evidence rendering and browser timeout behavior tested with mocks |
+| Live-version status | Fixtures do not contain a producer version; no live Burp export or release-wide compatibility claim |
+
+Application release numbers, export schema numbers and fixture coverage are
+listed separately. A parser test does not certify every release producing a
+similar format. See the [project version matrix](../../../README.md#-tool-versions-and-test-coverage)
+and [native verification record](../../native-formats.md).
+
 ## Watch a conversion
 
 ![Animated Burp sample conversion](../../media/burp.gif)

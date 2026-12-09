@@ -2,12 +2,20 @@
 
 Changes are listed newest first. Unreleased entries do not represent a published release.
 
-## [Unreleased]
+## [1.3.1] — 2026-12-08
+
+- Document tool application versions, export schema versions and actual validation levels in the main README and all seven format guides.
+
+- Restore native PingCastle HealthcheckData XML, Prowler OCSF/ASFF JSON and native CSV, SharpHound JSON/ZIP, and AzureHound JSON/JSONL readers.
+- Add bloodbash2attackforge for native findings JSON/CSV/SARIF; prefer raw findings over collapsed summaries and flag unresolved assets.
+- Keep native observations and heuristic scores separate from CVSS; report incomplete graph coverage and unsupported schemas explicitly.
+- Replace manual-flattening walkthroughs and terminal demos with native-file examples; add regression tests.
+
 
 ### Added
 
 - Dedicated SpiderFoot, Burp, Prowler, PingCastle, BloodHound and AzureHound walkthroughs with upstream links and explicit input limits.
-- Six synthetic sample inputs, verified terminal transcripts, animated demos and static views.
+- Seven synthetic sample inputs, verified terminal transcripts, animated demos and static views.
 - Reusable scripts to record and render the sample conversions.
 
 ### Changed

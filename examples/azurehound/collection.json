@@ -1,0 +1,37 @@
+{
+  "meta": {
+    "type": "azure",
+    "version": 5,
+    "count": 2
+  },
+  "data": [
+    {
+      "kind": "AZGroupOwner",
+      "data": {
+        "groupId": "group-a",
+        "owners": [
+          {
+            "groupId": "group-a",
+            "owner": {
+              "id": "owner-test"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "AZGroupOwner",
+      "data": {
+        "groupId": "group-b",
+        "owners": [
+          {
+            "groupId": "group-b",
+            "owner": {
+              "id": "owner-test"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

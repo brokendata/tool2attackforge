@@ -1,0 +1,27 @@
+{
+  "meta": {
+    "type": "users",
+    "version": 6,
+    "count": 2
+  },
+  "data": [
+    {
+      "ObjectIdentifier": "user-a",
+      "Properties": {
+        "name": "user-a@EXAMPLE.TEST",
+        "enabled": true,
+        "dontreqpreauth": true
+      },
+      "Aces": []
+    },
+    {
+      "ObjectIdentifier": "user-b",
+      "Properties": {
+        "name": "user-b@EXAMPLE.TEST",
+        "enabled": true,
+        "dontreqpreauth": true
+      },
+      "Aces": []
+    }
+  ]
+}

@@ -4,12 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "attackforge-converters"
-version = "1.3.0"
+version = "1.3.1"
 description = "Reusable converters for AttackForge vulnerability imports"
 readme = "README.md"
 requires-python = ">=3.15"
 
 [project.scripts]
+bloodbash2attackforge = "attackforge_converters.converters.bloodbash2attackforge:main"
 tool2attackforge = "attackforge_converters.tool2attackforge:main"
 spiderfoot2attackforge = "attackforge_converters.converters.spiderfoot2attackforge:main"
 prowler2attackforge = "attackforge_converters.converters.prowler2attackforge:main"

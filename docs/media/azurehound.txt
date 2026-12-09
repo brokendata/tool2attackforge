@@ -1,4 +1,4 @@
 $ python3 azurehound2attackforge.py \
-  examples/azurehound/findings.json -o work/demo/azurehound.json
+  examples/azurehound/collection.json -o work/demo/azurehound.json
 INFO Wrote 1 findings affecting 2 assets to work/demo/azurehound.json (success)
-WARNING Legacy converter semantics retained; inferred CVSS and source-format coverage require analyst review.
+WARNING Native AzureHound relationships are informational observations. Inventory is retained as context, not vulnerabilities; this is not an attack-path analysis.

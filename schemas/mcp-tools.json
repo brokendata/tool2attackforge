@@ -13,6 +13,7 @@
       "properties": {
         "source": {
           "enum": [
+            "bloodbash",
             "azurehound",
             "bloodhound",
             "burp",
@@ -38,6 +39,10 @@
           "minLength": 1
         },
         "testing_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "assessment_target": {
           "type": "string",
           "minLength": 1
         },
@@ -145,6 +150,20 @@
                   ]
                 }
               ]
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "assessment_target"
+            ]
+          },
+          "then": {
+            "properties": {
+              "source": {
+                "const": "bloodbash"
+              }
             }
           }
         },
@@ -405,6 +424,10 @@
           "type": "string",
           "minLength": 1
         },
+        "assessment_target": {
+          "type": "string",
+          "minLength": 1
+        },
         "force_correlation": {
           "type": "boolean"
         },
@@ -509,6 +532,20 @@
                   ]
                 }
               ]
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "assessment_target"
+            ]
+          },
+          "then": {
+            "properties": {
+              "source": {
+                "const": "bloodbash"
+              }
             }
           }
         },

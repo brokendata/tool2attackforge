@@ -6,6 +6,22 @@
 intelligence collection and attack-surface discovery. This converter reads its
 correlation findings and linked events; it does not start reconnaissance scans.
 
+## 🧩 Version support and testing
+
+Verified on **2026-12-08** for **tool2attackforge 1.3.1**.
+
+| Item | Supported or verified scope |
+| --- | --- |
+| Tool version reviewed | **4.0.0** ([version source](https://github.com/smicallef/spiderfoot/blob/0f815a203afebf05c98b605dba5cf0475a0ee5fd/spiderfoot/__version__.py)) |
+| Input contract tested | Correlation JSON/CSV; modeled SQLite schema and native correlation CLI/import interfaces |
+| Validation performed | Synthetic fixtures and mocked native subprocess paths, including failures and zero findings |
+| Live-version status | No installed SpiderFoot 4.0.0 runtime was exercised; validate the actual installation before enabling native correlation |
+
+Application release numbers, export schema numbers and fixture coverage are
+listed separately. A parser test does not certify every release producing a
+similar format. See the [project version matrix](../../../README.md#-tool-versions-and-test-coverage)
+and [native verification record](../../native-formats.md).
+
 ## Watch a conversion
 
 ![Animated SpiderFoot sample conversion](../../media/spiderfoot.gif)

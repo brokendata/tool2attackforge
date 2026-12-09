@@ -1,4 +1,7 @@
-from ._generic_cli import main_for
+from __future__ import annotations
+from .native import bloodhound as convert
 
-def main() -> int: return main_for("bloodhound")
-if __name__ == "__main__": raise SystemExit(main())
+def main():
+    import sys
+    from ..tool2attackforge import main as shared_main
+    return shared_main(['--format', 'bloodhound', *sys.argv[1:]])

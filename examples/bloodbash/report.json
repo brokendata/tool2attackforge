@@ -1,0 +1,27 @@
+{
+  "tool": "BloodBash",
+  "version": "1.6.0",
+  "nodes": 12,
+  "edges": 20,
+  "high_value": [],
+  "findings": [
+    {
+      "score": 5,
+      "category": "Summary",
+      "details": "Collapsed"
+    }
+  ],
+  "findings_raw": [
+    {
+      "score": 5,
+      "category": "Kerberoastable",
+      "details": "SVC_A@EXAMPLE.TEST has a service principal name"
+    },
+    {
+      "score": 5,
+      "category": "Kerberoastable",
+      "details": "SVC_B@EXAMPLE.TEST has a service principal name"
+    }
+  ],
+  "findings_raw_count": 2
+}

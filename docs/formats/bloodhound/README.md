@@ -2,84 +2,82 @@
 
 [Back to tool2attackforge](../../../README.md)
 
-[BloodHound](https://github.com/SpecterOps/BloodHound) models identity relationships and attack paths so analysts can investigate access and privilege.
-This page covers conversion of existing findings, not tool installation or scanning.
+[BloodHound](https://github.com/SpecterOps/BloodHound) models identity relationships and attack paths for access and privilege analysis.
 
-## Watch a conversion
+## 🧩 Version support and testing
+
+Verified on **2026-12-08** for **tool2attackforge 1.3.1**.
+
+| Item | Supported or verified scope |
+| --- | --- |
+| Export schema versions tested | **SharpHound JSON schema 5 and 6**, including collector ZIP input |
+| Tool release tested | **Not established**; schema 5/6 are export schema numbers, not SharpHound or BloodHound application releases |
+| Source reference | [Pinned BloodHound collector fixtures](https://github.com/SpecterOps/BloodHound/tree/835f62f2546d0f12b43eaf23409192bd458e3ee6/cmd/api/src/services/graphify/fixtures) |
+| Validation performed | Synthetic native-shape fixtures for flags, ACLs, delegation, sessions, ZIP handling and incomplete collection |
+| Live-version status | No live SharpHound collection or BloodHound analysis parity run; schemas other than 5/6 are rejected |
+
+Application release numbers, export schema numbers and fixture coverage are
+listed separately. A parser test does not certify every release producing a
+similar format. See the [project version matrix](../../../README.md#-tool-versions-and-test-coverage)
+and [native verification record](../../native-formats.md).
+
+## 🎬 Watch a native-file conversion
 
 ![Animated BloodHound sample conversion](../../media/bloodhound.gif)
 
-The replay uses real converter output and synthetic examples, not a live assessment.
+Actual converter output using synthetic native-format data; no live scan or import.
 [Static view](../../media/bloodhound.png) · [Text transcript](../../media/bloodhound.txt).
 
-## 1. Prepare the input
+## 📥 Convert the native output
 
-Use flattened, analyst-reviewed finding/query/relationship records in JSON or CSV. Raw collector ZIPs, graph node dumps and edge collections are **not** automatically turned into vulnerability findings.
+Use original **SharpHound JSON** files or the collector **ZIP**, using native schema version 5 or 6. The ZIP is read internally; no extraction or intermediate converter is required.
 
-Review the relationship or path in BloodHound, confirm its context, and prepare one finding record per affected object. Preserve the relevant relationship/path evidence and source IDs in the fields below. The converter does not run Cypher queries or assess path exploitability.
+```sh
+python3 bloodhound2attackforge.py /path/to/collection.zip -o review.json --json-result
+```
 
-| Field aliases | Purpose |
-| --- | --- |
-| `Name / Title / Query / Finding` | Finding title and grouping key |
-| `ObjectName / Target / Principal / Computer` | Affected object |
-| `Severity` | Analyst-reviewed priority |
-| `Description / Details` | Finding background |
-| `Recommendation / Remediation` | Remediation text |
-| `Evidence / proof_of_concept` | Relationship or path evidence |
-| `Id / ObjectId` | Original finding/object identifier |
-| `References` | Reference URL list |
+The reader accepts AD node collections (users, computers, groups, domains, GPOs, OUs, containers and ADCS object types) and standalone sessions. It resolves node names from ObjectIdentifier/Properties and preserves source identities and relationship direction in evidence.
 
-See the complete [sample JSON](../../../examples/bloodhound/findings.json).
-The sample has two affected assets under the same finding title. All identifiers
-and evidence are synthetic.
+Current observations cover disabled Kerberos preauthentication, password-not-required, non-DC unconstrained delegation, selected control ACLs, constrained/resource-based delegation, sessions, local group membership and local/remote access results. Disabled accounts are excluded from property checks. Failed collection methods are reported as warnings.
 
-## 2. Convert the sample
+These are **Informational observations with CVSS unassessed**, requiring assessment of privilege, scope and legitimate administration. The importer does not recreate BloodHound's full query engine, ADCS analysis, DCSync combination logic or multi-hop attack-path analysis. Plain inventory and unsupported versions are not treated as clean assessments. Empty observation output has status `unknown`.
 
-Run from the repository root with Python 3.15 or newer.
-[Install instructions](../../../README.md#-install).
+For analyzed findings from either AD or Azure collections, use [BloodBash → AttackForge](../bloodbash/README.md). OpenGraph/custom query formats are not yet supported by this native collector reader. ZIPs are limited to 512 JSON members and 256 MiB expanded input; unsafe member paths are rejected.
+
+## 🧪 Try the included sample
+
+With [Python 3.15 or newer installed](../../../README.md#-install), run from the repository root:
 
 ```sh
 python3 bloodhound2attackforge.py \
-  examples/bloodhound/findings.json -o work/demo/bloodhound.json
+  examples/bloodhound/users.json -o work/demo/bloodhound.json
 ```
 
-Expected result: **one grouped finding, two assets**. To convert your normalized
-file, replace the sample path. The shared command is equivalent:
+Expected: **one grouped property observation, two users**. [Inspect the synthetic input](../../../examples/bloodhound/users.json).
+The shared command is equivalent:
 
 ```sh
 python3 tool2attackforge.py --format bloodhound \
-  examples/bloodhound/findings.json -o work/demo/bloodhound.json --json-result
+  examples/bloodhound/users.json -o work/demo/bloodhound.json --json-result
 ```
 
-`--json-result` prints a separate result envelope; the output file stays an
-AttackForge document. Source records are grouped by title unless `--no-group`
-is supplied. CSV accepts the same aliases; use JSON for nested text, URL lists
-and detailed evidence.
+The output file is the AttackForge document. `--json-result` prints a separate
+status envelope with detected input format, counts, warnings and errors.
+Use `--no-group` to retain individual source instances.
 
-## 3. Review the output
+## 🔎 Review and import
 
 ```sh
 python3 -m json.tool work/demo/bloodhound.json
 ```
 
-Verify principal and target identity, relationship direction, scope and business requirements. Graph reachability does not establish a confirmed exploit. Same-titled findings are grouped, with each instance's proof of concept retained.
+Review affected assets, complete evidence, priority and references against the
+original report. Import using the vulnerability JSON template for your
+[AttackForge](https://attackforge.com/) instance; validate its handling of grouped
+assets and unassessed CVSS. Conversion does not upload results.
+[Field mapping](../../FIELD_MAPPING.md) · [Native coverage and verification](../../native-formats.md).
 
-This converter retains legacy source-priority-to-CVSS defaults and emits a
-warning. Review the vector and demonstrated impact before importing. An explicit
-source vector is syntactically validated; that does not verify its correctness.
-References are retained, with generic source defaults where needed.
-
-## 4. Import into AttackForge
-
-Use the vulnerability JSON import supported by your [AttackForge](https://attackforge.com/)
-instance. Validate a sample against its current template, including grouped
-assets, reference custom fields and CVSS. Conversion prepares the file but does
-not upload it. See the [field mapping](../../FIELD_MAPPING.md).
-
-## Troubleshooting
-
-A raw graph export may be valid JSON yet use an unsupported structure. Normalize reviewed findings to the fields above rather than assuming every node or edge is a vulnerability.
-
-An empty input list yields `no_findings`; it does not mean the environment is
-secure. Invalid records or output errors return an error and preserve an existing
-output file. Review sensitive source evidence before sharing exports.
+Legacy flat JSON/CSV finding records remain available for compatibility, with a
+warning. They are optional and are not required for native input. Invalid input
+returns an error and preserves an existing output file. A zero converted count
+never establishes that an environment is secure.

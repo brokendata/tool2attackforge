@@ -1,6 +1,6 @@
 # tool2attackforge review summary
 
-Release revision: `1.3.0`. The maintainer approved GitHub merge and release publication on 2026-12-08. No PyPI publication, skill installation, MCP server registration or AttackForge import is performed.
+Historical release review: `1.3.0`. For current native input corrections, see [native format review](native-formats.md). The maintainer approved GitHub merge and release publication on 2026-12-08. No PyPI publication, skill installation, MCP server registration or AttackForge import is performed.
 
 ## Located source and repository access
 
