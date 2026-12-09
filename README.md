@@ -116,8 +116,12 @@ MCP adapters and skills call the same converter logic.
 The source tree contains eight skill definitions: one common workflow and one
 for each converter. Install the desired skill folders through your agent's skill
 installation process; copying documentation does not register an MCP server.
-The six additional source skills are available in this source revision; the
-already-published 1.3.1 archives contain only the common and SpiderFoot skills.
+Release **1.3.2** includes all eight definitions in the source archive and a
+dedicated `tool2attackforge-skills-1.3.2.zip` download on
+[GitHub Releases](https://github.com/brokendata/tool2attackforge/releases/tag/v1.3.2).
+Extract the skills ZIP and install the desired folders with your agent. The
+wheel installs the converter commands; skill definitions are supplied separately.
+The older 1.3.1 archives contain only the common and SpiderFoot skills.
 All source workflows call the same shared Python API or MCP tool2attackforge tool;
 their skill names do not imply additional MCP tools.
 
@@ -147,6 +151,7 @@ Newest changes first. See [CHANGELOG.md](CHANGELOG.md) for full history.
 
 | Date | Changes |
 | --- | --- |
+| 2026-12-09 — 1.3.2 | Dedicated skills for all seven converters plus the common workflow; downloadable skills bundle |
 | 2026-12-08 — 1.3.1 | Restore native XML/JSON/CSV/ZIP readers; add BloodBash findings import; update walkthroughs, version support and demos |
 | 2026-12-08 — 1.3.0 | Native correlation checks, grouped evidence, agent interfaces and Python 3.15 support |
 | 2026-08-21 — 1.2.2 | Burp evidence timeouts and light-theme cards |

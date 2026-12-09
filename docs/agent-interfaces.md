@@ -141,8 +141,9 @@ analysis completeness is not attested. See [native formats](native-formats.md).
 The source tree supplies tool2attackforge plus seven source skills:
 spiderfoot2attackforge, burp2attackforge, prowler2attackforge,
 pingcastle2attackforge, bloodhound2attackforge, azurehound2attackforge and
-bloodbash2attackforge. The six newly added skills extend the source tree after
-1.3.1; published 1.3.1 artifacts remain unchanged. The common skill routes by
+bloodbash2attackforge. Release 1.3.2 supplies all eight definitions in its source archive and dedicated
+skills ZIP. The wheel contains the converter package; install skill folders
+separately. Published 1.3.1 artifacts remain unchanged. The common skill routes by
 input format. Each source skill includes native input limits, version evidence,
 CLI/Python/MCP examples, evidence review and result semantics.
 
