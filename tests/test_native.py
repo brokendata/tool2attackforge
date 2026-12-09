@@ -105,6 +105,12 @@ class NativeTests(unittest.TestCase):
         row = ocsf(); row['status_id'] = 3
         self.assertEqual(self.convert('prowler', [row]).status, 'no_findings')
 
+    def test_prowler_native_csv_muted_failure_is_excluded(self):
+        content = 'CHECK_ID;CHECK_TITLE;STATUS;RESOURCE_UID;MUTED\ncheck;Secure policy;FAIL;resource;True\n'
+        result = self.convert('prowler', content, 'muted.csv')
+        self.assertEqual(result.status, 'no_findings')
+        self.assertEqual(result.metadata['records_skipped'], 1)
+
     def test_prowler_asff(self):
         row = {'GeneratorId': 'prowler-check', 'Id': 'finding-1', 'Title': 'Secure policy', 'Description': 'Failure evidence', 'Severity': {'Label': 'HIGH'}, 'Compliance': {'Status': 'FAILED'}, 'Resources': [{'Id': 'arn:test:a'}], 'Remediation': {'Recommendation': {'Text': 'Fix', 'Url': 'https://example.test/fix'}}}
         result = self.convert('prowler', {'Findings': [row]})

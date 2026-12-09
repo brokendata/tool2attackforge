@@ -52,6 +52,12 @@ class BloodBashTests(unittest.TestCase):
             self.assertEqual(result.document[0]['priority'], expected)
             self.assertEqual(result.document[0]['cvss_v3.1_vector'], '')
 
+    def test_grouped_priority_keeps_the_highest_source_score(self):
+        result = self.convert(report([row(score=2), row('Higher risk instance', score=9)]))
+        self.assertEqual(result.findings_count, 1)
+        self.assertEqual(result.document[0]['priority'], 'Critical')
+        self.assertIn('User A', result.document[0]['proof_of_concept'])
+
     def test_empty_raw_not_replaced_by_collapsed_and_is_unknown(self):
         result = self.convert(report())
         self.assertEqual(result.status, 'unknown')

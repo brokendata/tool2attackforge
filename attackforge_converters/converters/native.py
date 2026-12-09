@@ -182,6 +182,9 @@ def prowler(args):
             fix, risk = clean(rec.get('Text')), ''
             refs = [rec['Url']] if rec.get('Url') else []
         else:
+            if text(row.get('MUTED')).casefold() in ('true', '1'):
+                skipped += 1
+                continue
             status, key = text(row.get('STATUS')).upper(), text(row.get('CHECK_ID'))
             title, desc, detail = clean(row.get('CHECK_TITLE')), clean(row.get('DESCRIPTION')), clean(row.get('STATUS_EXTENDED'))
             assets = [text(row.get('RESOURCE_NAME') or row.get('RESOURCE_UID'))]

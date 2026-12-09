@@ -2,6 +2,7 @@ test_cli_api_and_mcp_use_same_core (test_bloodbash.BloodBashTests.test_cli_api_a
 test_collapsed_fallback_warns (test_bloodbash.BloodBashTests.test_collapsed_fallback_warns) ... ok
 test_empty_raw_not_replaced_by_collapsed_and_is_unknown (test_bloodbash.BloodBashTests.test_empty_raw_not_replaced_by_collapsed_and_is_unknown) ... ok
 test_explicit_scope_is_preserved_and_no_group (test_bloodbash.BloodBashTests.test_explicit_scope_is_preserved_and_no_group) ... ok
+test_grouped_priority_keeps_the_highest_source_score (test_bloodbash.BloodBashTests.test_grouped_priority_keeps_the_highest_source_score) ... ok
 test_invalid_reports_do_not_yield_empty_success (test_bloodbash.BloodBashTests.test_invalid_reports_do_not_yield_empty_success) ... ok
 test_native_csv (test_bloodbash.BloodBashTests.test_native_csv) ... ok
 test_priority_is_heuristic_not_cvss (test_bloodbash.BloodBashTests.test_priority_is_heuristic_not_cvss) ... ok
@@ -35,6 +36,7 @@ test_pingcastle_rejects_malformed_schema_and_entities (test_native.NativeTests.t
 test_pingcastle_zero_points_and_empty_rules (test_native.NativeTests.test_pingcastle_zero_points_and_empty_rules) ... ok
 test_prowler_asff (test_native.NativeTests.test_prowler_asff) ... ok
 test_prowler_bad_status_nested_shape_and_unknown_input_fail (test_native.NativeTests.test_prowler_bad_status_nested_shape_and_unknown_input_fail) ... ok
+test_prowler_native_csv_muted_failure_is_excluded (test_native.NativeTests.test_prowler_native_csv_muted_failure_is_excluded) ... ok
 test_prowler_native_csv_semicolon_and_pass_filter (test_native.NativeTests.test_prowler_native_csv_semicolon_and_pass_filter) ... ok
 test_prowler_ocsf_filters_groups_and_preserves_nested_fields (test_native.NativeTests.test_prowler_ocsf_filters_groups_and_preserves_nested_fields) ... ok
 test_prowler_pass_and_manual_are_not_failures (test_native.NativeTests.test_prowler_pass_and_manual_are_not_failures) ... ok
@@ -79,6 +81,6 @@ test_same_interpreter_cwd_env_and_scan_passed (test_spiderfoot.SpiderFootTests.t
 test_skip_empty_is_unknown_and_never_runs (test_spiderfoot.SpiderFootTests.test_skip_empty_is_unknown_and_never_runs) ... ok
 
 ----------------------------------------------------------------------
-Ran 78 tests in 1.725s
+Ran 80 tests in 1.455s
 
 OK
