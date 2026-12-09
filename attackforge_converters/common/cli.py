@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import json
 import logging
+import sys
 from pathlib import Path
 from typing import Callable
 
@@ -10,8 +11,17 @@ from .attackforge_schema import Finding
 from .validation import validate_document
 
 
+class BannerAction(argparse.Action):
+    def __call__(self, parser, namespace, values, option_string=None):
+        from .branding import banner, color_enabled
+        print(banner(color=color_enabled(sys.stdout)))
+        parser.exit()
+
+
 def parser(source: str, description: str, sqlite: bool = False) -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(description=description)
+    p.add_argument("--banner", nargs=0, action=BannerAction, help="Show the forge mark and version, then exit")
+    p.add_argument("--no-banner", action="store_true", help="Hide the interactive terminal banner")
     p.add_argument("input", nargs="?", help="Native source report (see the format walkthrough)")
     p.add_argument("-o", "--output", "--af-output-json", required=True, help="AttackForge JSON output")
     p.add_argument("--project-id", "--af-project-id")
@@ -31,6 +41,8 @@ def parser(source: str, description: str, sqlite: bool = False) -> argparse.Argu
 
 
 def run(args: argparse.Namespace, convert: Callable[[argparse.Namespace], list[Finding]]) -> int:
+    from .branding import show_for_conversion
+    show_for_conversion(args)
     logging.basicConfig(level=logging.DEBUG if args.verbose else logging.INFO, format="%(levelname)s %(message)s")
     if args.validate_only:
         if not args.input:

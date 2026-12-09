@@ -2,6 +2,11 @@
 
 Changes are listed newest first. Unreleased entries do not represent a published release.
 
+## [Unreleased]
+
+- Add the approved project logo to the main README and all format guides.
+- Add a forge terminal banner and version display to every converter, with `--banner`, `--no-banner` and `NO_COLOR` support; structured and redirected runs suppress the automatic banner.
+
 ## [1.3.2] — 2026-12-09
 
 - Package all eight workflows in a dedicated downloadable skills ZIP as well as the source archive.

@@ -1,3 +1,7 @@
+<p align="center">
+  <a href="../../../README.md"><img src="../../branding/tool2attackforge-logo.png" alt="tool2attackforge" width="240"></a>
+</p>
+
 # 🕷️ SpiderFoot → AttackForge
 
 [Back to tool2attackforge](../../../README.md)
