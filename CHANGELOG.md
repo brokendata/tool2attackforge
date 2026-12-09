@@ -2,6 +2,11 @@
 
 Changes are listed newest first. Unreleased entries do not represent a published release.
 
+## [Unreleased]
+
+- Add dedicated Burp, Prowler, PingCastle, BloodHound, AzureHound and BloodBash skills alongside SpiderFoot and the common workflow.
+- Document per-source native formats, version evidence, CLI/Python/MCP use and assessment boundaries; validate skill coverage against all registered converters.
+
 ## [1.3.1] — 2026-12-08
 
 - Document tool application versions, export schema versions and actual validation levels in the main README and all seven format guides.

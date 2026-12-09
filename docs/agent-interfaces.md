@@ -135,3 +135,19 @@ assessment_target as an explicit scope label. It is rejected for other sources.
 Native readers attach input_format, records_read, records_skipped and warnings.
 Collector-only empty results and empty BloodBash reports are unknown because
 analysis completeness is not attested. See [native formats](native-formats.md).
+
+## Skill coverage for the complete toolset
+
+The source tree supplies tool2attackforge plus seven source skills:
+spiderfoot2attackforge, burp2attackforge, prowler2attackforge,
+pingcastle2attackforge, bloodhound2attackforge, azurehound2attackforge and
+bloodbash2attackforge. The six newly added skills extend the source tree after
+1.3.1; published 1.3.1 artifacts remain unchanged. The common skill routes by
+input format. Each source skill includes native input limits, version evidence,
+CLI/Python/MCP examples, evidence review and result semantics.
+
+All source skills call the existing tool2attackforge MCP contract with source
+specified. The existing spiderfoot2attackforge alias remains available. No new
+MCP registration is implied by a skill folder. Burp evidence cards require its
+CLI; they are not exposed by the shared request schema. No skill embeds parser
+logic, installs itself globally or uploads findings automatically.
